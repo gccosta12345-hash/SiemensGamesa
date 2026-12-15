@@ -12,7 +12,7 @@
   --text:#1c1d21; --muted:#5f636b; --faint:#9a9ea6;
   --blue:#1d5cf2; --blue-600:#164ed4; --blue-50:#e8effe; --blue-100:#dbe6fd;
   --green-bg:#dcf7e6; --green:#15703c; --amber-bg:#fdf1c7; --amber:#8a4a0b; --red-bg:#fde2e2; --red:#9b1c1c;
-  --purple-bg:#ede9fe; --purple:#5b21b6; --pink-bg:#fce7f3; --pink:#9d174d; --orange:#c2570c;
+  --purple-bg:#ede9fe; --purple:#5b21b6;
   --r:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05);
 }
 *{box-sizing:border-box}
@@ -23,9 +23,8 @@ input,textarea,select{font:inherit;color:inherit}
 svg.i{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 svg.i.sm{width:15px;height:15px}
 svg.i.xs{width:13px;height:13px}
-svg.i.lg{width:22px;height:22px}
 
-.app{display:flex;height:100vh;padding:10px 10px 10px 0;gap:12px;min-width:1180px}
+.app{display:flex;height:100vh;padding:10px 10px 10px 0;gap:12px;min-width:1240px}
 
 /* ---------- Sidebar ---------- */
 .sidebar{width:228px;flex-shrink:0;display:flex;flex-direction:column;padding:8px 0 4px 12px}
@@ -41,12 +40,12 @@ svg.i.lg{width:22px;height:22px}
 .ws .mark{width:28px;height:28px;border-radius:8px;background:#0f766e;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
 .ws .t{font-weight:600;font-size:13px}
 .ws .s{font-size:12px;color:var(--muted)}
+.ws svg{margin-left:auto;color:var(--muted)}
 .nav-label{font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;padding:12px 12px 6px}
 .nav{display:flex;flex-direction:column;gap:2px}
-.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#3a3d43;font-size:14.5px;cursor:pointer;text-decoration:none;position:relative}
+.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#3a3d43;font-size:14.5px;cursor:pointer;text-decoration:none}
 .nav a:hover{background:#e8e8eb}
 .nav a.active{background:#fff;color:var(--text);font-weight:500;box-shadow:var(--shadow)}
-.nav a .step{margin-left:auto;font-size:11px;color:var(--faint);font-weight:500}
 .nav a .done{margin-left:auto;width:18px;height:18px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center}
 .nav a .badge{margin-left:auto;background:var(--blue);color:#fff;font-size:11px;font-weight:600;border-radius:999px;padding:1px 7px}
 .nav a.muted{color:#55585f}
@@ -58,14 +57,14 @@ svg.i.lg{width:22px;height:22px}
 main{flex:1;display:flex;gap:12px;min-width:0}
 .panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
 .panel-h{display:flex;align-items:center;gap:10px;padding:18px 22px 12px;flex-shrink:0}
-.panel-h h2{font-size:17px;font-weight:600;margin:0;letter-spacing:-.1px}
+.panel-h h2{font-size:17px;font-weight:600;margin:0;letter-spacing:-.1px;white-space:nowrap}
 .panel-h .sub{color:var(--muted);font-size:13.5px}
 .panel-h .right{margin-left:auto;display:flex;align-items:center;gap:8px}
 .panel-b{padding:4px 22px 22px;overflow:auto;flex:1;min-height:0}
 .icon-btn{color:var(--muted);padding:6px;border-radius:8px;display:inline-grid;place-items:center}
 .icon-btn:hover{background:#ececef;color:var(--text)}
 
-/* ---------- Form (Configure) ---------- */
+/* ---------- Form ---------- */
 .field{margin-bottom:18px}
 .field label{display:block;font-weight:500;font-size:15px;margin-bottom:8px}
 .field label .req{color:#e11d48}
@@ -85,7 +84,8 @@ textarea.input{resize:vertical;min-height:84px;font-size:14px;line-height:1.5}
 .primary[disabled]{opacity:.55;cursor:default}
 .secondary{background:#fff;border:1px solid var(--border-2);border-radius:9px;padding:8px 14px;font-weight:500;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .secondary:hover{background:#f4f4f6}
-.ghost{color:var(--blue);font-weight:500;display:inline-flex;align-items:center;gap:5px}
+.secondary.sm{padding:5px 11px;font-size:13px}
+.ghost{color:var(--blue);font-weight:500;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
 .ghost:hover{text-decoration:underline}
 .file-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:9px;padding:8px 11px;margin:0 7px 7px;font-size:13.5px}
 .file-row .meta{margin-left:auto;color:var(--faint);font-size:12px}
@@ -106,12 +106,13 @@ textarea.input{resize:vertical;min-height:84px;font-size:14px;line-height:1.5}
 .pill.red{background:var(--red-bg);color:var(--red)}
 .pill.grey{background:#eef0f3;color:#3f434a}
 .pill.outline{background:#fff;border:1px solid var(--border-2);color:var(--muted)}
-.pill.purple{background:var(--purple-bg);color:var(--purple)}
 .pill.lg{padding:5px 16px;font-size:13.5px}
-.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:5px;padding:1px 6px;text-transform:uppercase;letter-spacing:.03em}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:5px;padding:1px 6px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
 .tag.patent{background:var(--purple-bg);color:var(--purple)}
 .tag.paper{background:#e0f2fe;color:#075985}
 .tag.internal{background:var(--amber-bg);color:var(--amber)}
+.tag.measured{background:var(--green-bg);color:var(--green)}
+.tag.estimate{background:var(--amber-bg);color:var(--amber)}
 
 /* ---------- Assistant ---------- */
 .assistant{flex:1}
@@ -121,7 +122,7 @@ textarea.input{resize:vertical;min-height:84px;font-size:14px;line-height:1.5}
 .empty svg.big{width:40px;height:40px;stroke-width:1.5;margin-bottom:10px}
 .empty .title{font-size:19px;line-height:1.6}
 .suggest{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
-.suggest button{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 15px;font-weight:500;font-size:14.5px}
+.suggest button{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 15px;font-weight:500;font-size:14px}
 .suggest button:hover{border-color:var(--border-2);background:#fcfcfd}
 .suggest button.hl{border-color:#b8cdfb;background:#f5f8ff}
 .composer-wrap{padding:0 28px 6px;flex-shrink:0}
@@ -137,7 +138,6 @@ textarea.input{resize:vertical;min-height:84px;font-size:14px;line-height:1.5}
 .msg{margin:16px 0;display:flex}
 .msg.user{justify-content:flex-end}
 .bubble{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 15px;max-width:88%;font-size:14.5px}
-.msg.user .bubble{background:#fff}
 .msg.user .bubble.text{background:#e9e9ec;border-color:#e2e2e6}
 .cad{width:470px;max-width:100%}
 .cad .h{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:6px}
@@ -150,12 +150,12 @@ textarea.input{resize:vertical;min-height:84px;font-size:14px;line-height:1.5}
 .stp .ic{width:18px;height:18px;display:grid;place-items:center;flex-shrink:0;margin-top:1px}
 .stp .res{color:var(--muted);font-size:12.5px}
 .stp.wait{color:var(--faint)}
-.spinner{width:14px;height:14px;border:2px solid var(--blue-100);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
+.spinner{width:14px;height:14px;border:2px solid var(--blue-100);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;display:inline-block;flex-shrink:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 .okdot{width:16px;height:16px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center}
 .dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 4px}
 .dir{border:1px solid var(--border);border-radius:11px;padding:10px 12px;background:#fcfcfd}
-.dir .t{font-weight:600;font-size:13.5px;margin-bottom:3px;display:flex;align-items:center;gap:7px}
+.dir .t{font-weight:600;font-size:13.5px;margin-bottom:3px}
 .dir .d{font-size:12.5px;color:var(--muted)}
 .dir .c{font-size:11.5px;color:var(--faint);margin-top:6px}
 .callout{display:flex;gap:10px;background:#fffbeb;border:1px solid #fde9a8;border-radius:11px;padding:10px 12px;font-size:13px;margin-top:10px}
@@ -214,57 +214,108 @@ textarea.input{resize:vertical;min-height:84px;font-size:14px;line-height:1.5}
 .src .st{font-size:13.5px;font-weight:500}
 .src .sm{font-size:12px;color:var(--muted)}
 .src .ext{margin-left:auto;color:var(--faint)}
-.foot{display:flex;align-items:center;justify-content:space-between;padding:12px 22px 18px;border-top:1px solid var(--border);flex-shrink:0;background:var(--panel)}
+.conf-note{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--muted);background:#f6f6f8;border-radius:8px;padding:8px 10px;margin-top:12px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px 18px;border-top:1px solid var(--border);flex-shrink:0;background:var(--panel)}
 .foot .note{color:var(--muted);font-size:13.5px;display:flex;align-items:center;gap:7px}
 
-/* ---------- Compare ---------- */
-.ctable{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.ctable th,.ctable td{padding:11px 14px;text-align:left;border-bottom:1px solid #f0f0f2;font-size:14px}
-.ctable tr:last-child td{border-bottom:none}
-.ctable th{background:#f6f6f8;font-weight:600;font-size:13.5px}
-.ctable th.win,.ctable td.win{background:#f2f6ff}
-.ctable th.win{color:var(--blue)}
-.ctable td.cell{cursor:pointer}
-.ctable td.cell:hover .pill{box-shadow:0 0 0 2px var(--blue-100)}
-.ctable .w{color:var(--faint);font-size:12px;font-weight:500;margin-left:6px}
-.ctable .crit small{display:block;color:var(--faint);font-size:12px}
-.ctable tr.total td{background:#fafafb;font-weight:600}
-.ctable tr.total td.win{background:#e9f0ff}
-.bar{height:6px;border-radius:4px;background:#eceef2;overflow:hidden;margin-top:5px;width:110px}
-.bar i{display:block;height:100%;background:var(--blue);border-radius:4px;transition:width .3s}
+/* ---------- Compare / selection ---------- */
+.tabs{display:inline-flex;gap:3px;background:#e9e9ec;border-radius:10px;padding:3px}
+.tabs button{padding:6px 13px;border-radius:8px;font-weight:500;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--text);box-shadow:var(--shadow)}
+.tabs button small{color:var(--faint);font-weight:500;margin-left:4px}
+.seg{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.seg .tabs button{padding:4px 11px}
+.recb{display:flex;align-items:flex-start;gap:12px;border-radius:12px;padding:13px 15px;margin-bottom:12px;font-size:14px}
+.recb.ok{background:#eef3fe;border:1px solid #c9d8fb}
+.recb.ok>svg{color:var(--blue)}
+.recb.warn{background:#fffbeb;border:1px solid #fde9a8}
+.recb.warn>svg{color:var(--amber)}
+.recb .meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+.stable{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.stable th{background:#f6f6f8;text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:9px 8px;border-bottom:1px solid var(--border);white-space:nowrap;vertical-align:bottom}
+.stable th small{display:block;color:var(--blue);font-weight:600;font-size:11.5px}
+.stable th.mh{text-align:center;cursor:help}
+.stable td{padding:9px 8px;border-bottom:1px solid #f0f0f2;font-size:13.5px;vertical-align:middle}
+.stable tr:last-child td{border-bottom:none}
+.stable td.rk{color:var(--faint);font-weight:600;text-align:center;width:30px}
+.stable tr.in td.rk{color:var(--blue)}
+.stable tr.in td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+.stable td.pn{cursor:pointer;min-width:200px;padding-left:10px}
+.stable td.pn:hover .t{color:var(--blue)}
+.stable td.pn .t{font-weight:600;font-size:14px}
+.stable td.pn .s{font-size:12px;color:var(--muted)}
+.mg{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#0369a1;background:#e0f2fe;border-radius:5px;padding:1px 6px;margin-top:4px}
+.mg.warn{color:var(--amber);background:var(--amber-bg)}
+.mc{text-align:center;cursor:pointer;border-left:1px solid #f3f3f5;min-width:74px}
+.mc:hover{outline:2px solid var(--blue-100);outline-offset:-2px}
+.mc .mv{font-weight:600;font-size:13.5px;white-space:nowrap}
+.mc .mr{font-size:11px;color:var(--muted);white-space:nowrap}
+.mc .est{display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;margin-left:4px;vertical-align:middle}
 .score{font-size:16px}
-.suggestion{display:flex;align-items:center;gap:12px;background:#eef3fe;border:1px solid #c9d8fb;border-radius:12px;padding:12px 14px;margin-top:12px}
-.suggestion svg{color:var(--blue)}
-.suggestion b{color:var(--blue)}
-.suggestion .btns{margin-left:auto;display:flex;gap:8px}
-.weights{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:12px}
-.weights h4{margin:0 0 4px;font-size:14px}
-.weights p{margin:0 0 12px;color:var(--muted);font-size:13px}
-.wrow{display:grid;grid-template-columns:230px 1fr 48px;gap:14px;align-items:center;margin-bottom:8px;font-size:13.5px}
-.wrow input[type=range]{width:100%;accent-color:var(--blue)}
-.wrow .pct{text-align:right;font-weight:600;color:var(--blue)}
-.presets{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.presets button{font-size:12.5px;border:1px solid var(--border-2);border-radius:999px;padding:3px 11px;background:#fff}
-.presets button:hover{background:#f4f4f6}
+.bar{height:6px;border-radius:4px;background:#eceef2;overflow:hidden;margin-top:5px;width:70px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.rob{display:flex;align-items:center;gap:8px}
+.rl{font-size:11.5px;color:var(--muted);margin-top:3px}
+.stable tr.fund td{padding:0;border-bottom:none;height:0;position:relative;background:#fff}
+.stable tr.fund td div{border-top:2px dashed #8fb0f7;position:relative;height:0}
+.stable tr.fund td span{position:absolute;right:12px;top:-10px;background:#fff;color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:0 6px}
+.legend{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--muted);margin:8px 2px 14px;flex-wrap:wrap}
+.legend .sw{display:inline-block;width:22px;height:10px;border-radius:3px;background:linear-gradient(90deg,rgba(29,92,242,.02),rgba(29,92,242,.16));vertical-align:middle;margin-right:5px;border:1px solid #e5e9f5}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:15px 17px}
+.card h3{margin:0 0 3px;font-size:15px;display:flex;align-items:center;gap:8px}
+.card .cs{color:var(--muted);font-size:13px;margin-bottom:12px}
+.lens{width:100%;border-collapse:collapse;font-size:13px}
+.lens th{font-size:11.5px;color:var(--muted);font-weight:600;padding:5px 4px;text-align:center;white-space:nowrap}
+.lens th:first-child,.lens td:first-child{text-align:left}
+.lens td{padding:5px 4px;text-align:center;border-top:1px solid #f0f0f2}
+.lens td:first-child{font-weight:500;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.lens .rkc{display:inline-grid;place-items:center;width:26px;height:24px;border-radius:6px;font-weight:600;background:#f3f4f6;color:#6b7280}
+.lens .rkc.in{background:var(--blue);color:#fff}
+.wl{display:grid;grid-template-columns:1fr 90px 38px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #f3f3f5;font-size:13px}
+.wl:last-of-type{border-bottom:none}
+.wl small{display:block;color:var(--faint);font-size:11.5px}
+.wl .wb{height:6px;background:#eceef2;border-radius:4px;overflow:hidden}
+.wl .wb i{display:block;height:100%;background:#94a3b8;border-radius:4px}
+.wl b{text-align:right;font-weight:600}
+.audit{margin-top:10px;border-top:1px solid #eeeff1;padding-top:8px}
+.audit .a{font-size:12.5px;padding:6px 0;border-bottom:1px dashed #eeeff1}
+.audit .a:last-child{border-bottom:none}
+.audit .a b{font-weight:600}
+.audit .a span{color:var(--muted)}
 
 /* ---------- Remember ---------- */
-.rlist{width:380px;flex-shrink:0}
+.rlist{width:370px;flex-shrink:0}
 .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border-2);border-radius:9px;padding:8px 12px;margin-bottom:10px}
 .search input{border:none;outline:none;flex:1;font-size:14px;background:transparent}
 .search svg{color:var(--faint)}
+.due{background:#fffbeb;border:1px solid #fde9a8;border-radius:11px;padding:10px 12px;margin-bottom:12px}
+.due h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--amber);display:flex;align-items:center;gap:6px}
+.due .d{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 0;cursor:pointer}
+.due .d:hover b{color:var(--blue)}
+.due .d small{display:block;color:var(--muted);font-size:12px}
+.due .d svg{margin-left:auto;color:var(--faint)}
 .rec{background:#fff;border:1px solid var(--border);border-radius:11px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
 .rec:hover{border-color:var(--border-2)}
 .rec.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-50)}
 .rec .m{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
-.rec .t{font-weight:600;font-size:14px;margin:3px 0 2px}
+.rec .t{font-weight:600;font-size:14px;margin:3px 0 2px;display:flex;align-items:center;gap:6px}
+.rec .t svg{color:var(--green)}
 .rec .d{font-size:13px;color:#3f434a}
 .rec .m .pill{margin-left:auto;font-size:11.5px;padding:2px 9px}
 .record{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px}
-.record .h{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #eeeff1;margin-bottom:10px}
+.record .h{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #eeeff1;margin-bottom:12px}
 .record .h h3{margin:0;font-size:17px}
 .record .h svg{color:var(--blue)}
-.kv{display:grid;grid-template-columns:130px 1fr;gap:10px 16px;font-size:14px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:11px 16px;font-size:14px}
 .kv .k{color:var(--muted);font-weight:500}
+.fund-list{display:flex;flex-direction:column;gap:6px}
+.fund-item{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.fund-item .n{font-weight:600}
+.fund-item .x{color:var(--muted);font-size:12.5px}
+.ns{border-left:3px solid #e4e4e7;padding:2px 0 2px 10px;margin-bottom:8px;font-size:13.5px}
+.ns b{font-weight:600}
+.ns .tr{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#0369a1;background:#e0f2fe;border-radius:5px;padding:1px 7px;margin-top:4px}
 .revchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:2px 10px 2px 3px;margin:0 6px 4px 0;font-size:13px;background:#fff;transition:all .3s}
 .revchip .ab{width:22px;height:22px;border-radius:50%;font-size:9.5px;font-weight:700;display:grid;place-items:center}
 .revchip .st{color:var(--faint);display:inline-flex}
@@ -272,32 +323,56 @@ textarea.input{resize:vertical;min-height:84px;font-size:14px;line-height:1.5}
 .revchip.ok .st{color:var(--green)}
 .expert{margin-top:14px;background:#fafafb;border:1px solid var(--border);border-left:3px solid #f59e0b;border-radius:9px;padding:10px 13px;font-size:13.5px}
 .expert .who2{font-size:12px;color:var(--muted);margin-bottom:3px;font-weight:500}
-.note-box{display:flex;gap:8px;margin-top:10px}
+.note-box{display:flex;gap:8px;margin-top:12px}
 .note-box input{flex:1}
 .later{display:flex;align-items:center;gap:12px;margin:20px 0 10px;color:var(--blue);font-weight:700;font-size:12.5px;letter-spacing:.12em}
 .later::before,.later::after{content:"";flex:1;height:1px;background:#dfe1e6}
-.mini-score{display:flex;gap:6px;flex-wrap:wrap}
-.mini-score span{font-size:12px;border-radius:6px;padding:2px 8px;background:#f2f3f5}
-.mini-score span.w{background:var(--blue-50);color:var(--blue);font-weight:600}
+.debrief{margin-top:14px;border:1px solid #c9d8fb;background:#f7f9ff;border-radius:12px;padding:14px 16px}
+.debrief h4{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
+.debrief h4 svg{color:var(--blue)}
+.debrief .cs{font-size:13px;color:var(--muted);margin:3px 0 12px}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.modes button{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--border-2);border-radius:9px;padding:7px 12px;font-weight:500;font-size:13.5px}
+.modes button.on{border-color:var(--blue);color:var(--blue);background:#fff;box-shadow:0 0 0 3px var(--blue-50)}
+.working{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.rec-ui{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.rec-ui .dot{width:10px;height:10px;border-radius:50%;background:#ef4444;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.wave{display:flex;align-items:center;gap:2px;height:22px;flex:1}
+.wave i{display:block;width:3px;border-radius:2px;background:#93c5fd;animation:wv .9s ease-in-out infinite}
+@keyframes wv{0%,100%{height:4px}50%{height:20px}}
+.transcript{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;color:#3f434a;font-style:italic;margin-bottom:12px}
+.qa{margin-bottom:10px}
+.qa label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;margin-bottom:5px}
+.qa label small{font-weight:500;color:var(--blue);font-size:11.5px;background:var(--blue-50);border-radius:5px;padding:1px 6px}
+.qa textarea{min-height:58px;font-size:13.5px}
+.reasoning{margin-top:14px;border-top:1px solid #eeeff1;padding-top:12px}
+.reasoning h4{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:flex;align-items:center;gap:8px}
+.reasoning .q{font-weight:600;font-size:13.5px;margin-top:10px}
+.reasoning .a{font-size:13.5px;color:#33363c;margin-top:2px}
 
 /* ---------- Pipeline ---------- */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-.kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:13px 15px}
+.round{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #c9d8fb;border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:0 0 0 3px var(--blue-50)}
+.round .ri{width:40px;height:40px;border-radius:10px;background:var(--blue-50);color:var(--blue);display:grid;place-items:center;flex-shrink:0}
+.round .t{font-weight:600;font-size:15px}
+.round .s{font-size:13px;color:var(--muted)}
+.round .primary{margin-left:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 15px}
 .kpi .l{font-size:12.5px;color:var(--muted)}
-.kpi .v{font-size:26px;font-weight:600;letter-spacing:-.5px;margin-top:2px}
+.kpi .v{font-size:25px;font-weight:600;letter-spacing:-.5px;margin-top:2px}
 .kpi .s{font-size:12px;color:var(--faint)}
 .ptable{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .ptable th{background:#f6f6f8;text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:9px 14px;border-bottom:1px solid var(--border)}
-.ptable td{padding:11px 14px;border-bottom:1px solid #f0f0f2;font-size:14px;vertical-align:middle}
+.ptable td{padding:10px 14px;border-bottom:1px solid #f0f0f2;font-size:14px;vertical-align:middle}
 .ptable tr:last-child td{border-bottom:none}
 .ptable tbody tr{cursor:pointer}
 .ptable tbody tr:hover td{background:#fafbff}
-.ptable tr.focus td{background:#f5f8ff}
 .ptable .t{font-weight:600}
 .ptable .s{font-size:12px;color:var(--muted)}
-.stage{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+.stage{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
 .stage i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.feed .item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eeeff1}
+.feed .item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eeeff1;cursor:pointer}
 .feed .item:last-child{border-bottom:none}
 .feed .dot{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;font-size:11px;font-weight:700}
 .feed .t{font-size:13.5px;font-weight:500}
@@ -310,11 +385,8 @@ textarea.input{resize:vertical;min-height:84px;font-size:14px;line-height:1.5}
 .flow .mem b{display:block;font-size:14px}
 .flow .mem span{font-size:12px;opacity:.85}
 
-/* ---------- Framework ---------- */
+/* ---------- Configure ---------- */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:15px 17px}
-.card h3{margin:0 0 3px;font-size:15px}
-.card .cs{color:var(--muted);font-size:13px;margin-bottom:12px}
 .conn{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid #f0f0f2}
 .conn:last-child{border-bottom:none}
 .conn .lg{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0}
@@ -327,18 +399,28 @@ textarea.input{resize:vertical;min-height:84px;font-size:14px;line-height:1.5}
 
 /* ---------- Overlays ---------- */
 .scrim{position:fixed;inset:0;background:rgba(20,22,28,.28);z-index:40;animation:fadeIn .2s}
-.drawer{position:fixed;top:10px;right:10px;bottom:10px;width:440px;background:#fff;border-radius:var(--r);z-index:50;box-shadow:0 20px 50px rgba(0,0,0,.18);display:flex;flex-direction:column;animation:slideIn .25s ease}
-.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:600px;max-height:88vh;background:#fff;border-radius:16px;z-index:50;box-shadow:0 20px 50px rgba(0,0,0,.2);display:flex;flex-direction:column}
+.drawer{position:fixed;top:10px;right:10px;bottom:10px;width:460px;background:#fff;border-radius:var(--r);z-index:50;box-shadow:0 20px 50px rgba(0,0,0,.18);display:flex;flex-direction:column;animation:slideIn .25s ease}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:640px;max-height:90vh;background:#fff;border-radius:16px;z-index:50;box-shadow:0 20px 50px rgba(0,0,0,.2);display:flex;flex-direction:column}
 .modal .panel-b{padding-top:6px}
 .modal .foot{background:#fff;border-radius:0 0 16px 16px}
+.big-v{font-size:30px;font-weight:600;letter-spacing:-.5px}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid #f0f0f2;font-size:13.5px;cursor:pointer}
+.mrow:hover .n{color:var(--blue)}
+.mrow .n{font-weight:600}
+.mrow .v{font-weight:600;text-align:right;white-space:nowrap}
+.mrow .s{grid-column:1/3;font-size:12.5px;color:var(--muted)}
 .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:7px;cursor:pointer}
 .opt.on{border-color:var(--blue);background:#f6f9ff}
-.opt input{margin-top:3px;accent-color:var(--blue)}
+.opt input{margin-top:3px;accent-color:var(--blue);pointer-events:none}
+.opt .x{font-size:12.5px;color:var(--muted)}
+.opt .why2{font-size:12.5px;color:#3f434a;margin-top:4px}
+.opt .tr{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#0369a1;margin-top:3px}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
 .checks label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:999px;padding:4px 12px 4px 8px;font-size:13px;cursor:pointer}
 .checks input{accent-color:var(--blue)}
+.preview{background:#f6f8fc;border:1px solid #e1e8f7;border-radius:10px;padding:10px 12px;font-size:13px}
 .toasts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center}
-.toast{background:#18181b;color:#fff;border-radius:10px;padding:10px 16px;font-size:13.5px;display:flex;align-items:center;gap:9px;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:fadeIn .25s}
+.toast{background:#18181b;color:#fff;border-radius:10px;padding:10px 16px;font-size:13.5px;display:flex;align-items:center;gap:9px;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:fadeIn .25s;max-width:640px}
 .toast svg{color:#86efac}
 .ctx-rail{width:52px;flex-shrink:0;align-items:center;padding-top:14px;gap:10px}
 .ctx-rail .vt{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;color:var(--muted);font-size:13px;margin-top:6px}
@@ -369,14 +451,12 @@ const P = {
   plus:'<path d="M12 5v14"/><path d="M5 12h14"/>',
   send:'<path d="M14.5 21.7a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.03.93l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/>',
   mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
-  file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
   filetext:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
   filesearch:'<path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.27 21.7A2 2 0 0 0 6 22h12a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><circle cx="5" cy="14" r="3"/><path d="m9 18-1.5-1.5"/>',
   image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
   folderplus:'<path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
   chevdown:'<path d="m6 9 6 6 6-6"/>',
   chevright:'<path d="m9 18 6-6-6-6"/>',
-  chevleft:'<path d="m15 18-6-6 6-6"/>',
   check:'<path d="M20 6 9 17l-5-5"/>',
   checkcircle:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
   alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
@@ -388,7 +468,6 @@ const P = {
   scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/>',
   link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
-  spark:'<path d="M9.94 14.06 4 20"/><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/>',
   sparkles:'<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/>',
   chat:'<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
   paperclip:'<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
@@ -398,21 +477,23 @@ const P = {
   factory:'<path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/>',
   pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   history:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
-  filter:'<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
-  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+  lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  merge:'<path d="m8 6 4-4 4 4"/><path d="M12 2v10.3a4 4 0 0 1-1.17 2.87L4 22"/><path d="m20 22-5-5"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  calendar:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  layers:'<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
 };
 const ic = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24">${P[n]||''}</svg>`;
 const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#111" d="M11 0H32V11H21V32H11V21H0V11H11Z"/></svg>`;
 
 /* ==================== Demo content ==================== */
-const PROJECT = {
-  name:'Trailing edge finishing',
-  plant:'Plant Aalborg',
-  desc:'Finishing of the trailing edge bond line on the blade line is manual and the slowest step after demoulding. We want to choose the best route to automate the marked area.',
-};
+const PROJECT = { name:'Trailing edge finishing', plant:'Plant Aalborg',
+  desc:'Finishing of the trailing edge bond line on the blade line is manual and the slowest step after demoulding. We want to choose the best route to automate the marked area.' };
 
+/* Explore: three directions for trailing edge finishing */
 const DIRS = {
-  robotic:{ name:'Robotic cell', icon:'trend', tone:'green', signal:'Active',
+  robotic:{ name:'Robotic cell', icon:'trend', tone:'green', signal:'Active', conf:'High confidence',
     desc:'Filings and published trials from manufacturers and research groups',
     short:'Force-controlled robot grinding and sanding of the bond line.',
     spark:[1,1,2,2,3,5,6,8,9,11], counts:{patent:34, paper:19, internal:0},
@@ -424,7 +505,7 @@ const DIRS = {
       {type:'paper', t:'Adaptive path planning for robotic machining of variable-geometry blades', o:'Research institute (NL)', y:2023},
       {type:'patent', t:'Mobile robot platform for in-mould blade post-processing', o:'Robotics company (JP)', y:2022},
     ]},
-  assisted:{ name:'Assisted tools', icon:'clock', tone:'amber', signal:'Gone quiet',
+  assisted:{ name:'Assisted tools', icon:'clock', tone:'amber', signal:'Gone quiet', conf:'Medium confidence',
     desc:'Early filings, little published since',
     short:'Hand-guided sanders, balancers and exoskeleton support for operators.',
     spark:[2,4,6,5,3,2,1,1,0,1], counts:{patent:12, paper:7, internal:1},
@@ -435,7 +516,7 @@ const DIRS = {
       {type:'paper', t:'Exoskeleton support for overhead finishing in blade production', o:'University (DE)', y:2020},
       {type:'patent', t:'Weight-balanced arm for manual blade surface treatment', o:'Equipment supplier (DK)', y:2018},
     ]},
-  process:{ name:'New process', icon:'alert', tone:'red', signal:'Abandoned',
+  process:{ name:'New process', icon:'alert', tone:'red', signal:'Abandoned', conf:'Low confidence',
     desc:'Trials reported, then filings dropped',
     short:'Form the trailing edge in the mould to remove post-finishing.',
     spark:[1,3,5,6,4,2,0,0,0,0], counts:{patent:9, paper:5, internal:0},
@@ -448,69 +529,117 @@ const DIRS = {
 };
 const DIR_KEYS = ['robotic','assisted','process'];
 
-const CRITERIA = [
-  {id:'evidence', name:'Evidence from others', hint:'What has been tried and published elsewhere'},
-  {id:'maturity', name:'Technical maturity', hint:'How close to production-ready'},
-  {id:'fit', name:'Fit with low volume production', hint:'Large parts, few units, manual-heavy lines'},
-  {id:'quality', name:'Quality and sustainability', hint:'Edge quality, scrap, dust and energy'},
+/* Selection criteria: quantitative, on fixed scales the board agreed */
+const CRIT = [
+  {id:'cycle',   name:'Cycle time saved',      short:'Cycle time', unit:'h per blade',        scale:'0 h scores 0, 2.5 h or more scores 100', norm:v=>v/2.5*100,       fmt:v=>v.toFixed(1)+' h',  rf:(a,b)=>`${a.toFixed(1)}–${b.toFixed(1)}`},
+  {id:'rework',  name:'Rework reduced',        short:'Rework',     unit:'pts of blades reworked', scale:'0 pts scores 0, 10 pts or more scores 100', norm:v=>v/10*100, fmt:v=>'−'+v+' pts',     rf:(a,b)=>`${a}–${b}`},
+  {id:'payback', name:'Payback',               short:'Payback',    unit:'months',             scale:'12 months or less scores 100, 48 months scores 0', norm:v=>(48-v)/36*100, fmt:v=>v+' mo', rf:(a,b)=>`${a}–${b}`},
+  {id:'hse',     name:'HSE exposure removed',  short:'HSE',        unit:'operator h per week', scale:'0 h scores 0, 30 h or more scores 100', norm:v=>v/30*100,       fmt:v=>v+' h/wk',          rf:(a,b)=>`${a}–${b}`},
+  {id:'trl',     name:'Readiness (TRL)',       short:'TRL',        unit:'TRL 1–9',            scale:'TRL 3 scores 0, TRL 9 scores 100', norm:v=>(v-3)/6*100,           fmt:v=>'TRL '+v,           rf:(a,b)=>`${a}–${b}`},
+  {id:'plants',  name:'Plants that can adopt', short:'Plants',     unit:'of 3 blade plants',  scale:'Each plant adds 33; all 3 plants score 100', norm:v=>v/3*100,     fmt:v=>v+' of 3',          rf:(a,b)=>`${a}–${b}`},
+  {id:'evidence',name:'Evidence confidence',   short:'Evidence',   unit:'% of figures measured', scale:'Share of this row\'s figures backed by measured data or published trials', norm:v=>v, fmt:v=>v+'%', rf:null},
 ];
-const VAL = {High:3, Medium:2, Low:1};
-const RATINGS = {
-  robotic:{evidence:'High', maturity:'High', fit:'Medium', quality:'High', past:'None'},
-  assisted:{evidence:'Medium', maturity:'Medium', fit:'High', quality:'Medium', past:'One'},
-  process:{evidence:'Low', maturity:'Low', fit:'Medium', quality:'High', past:'None'},
-};
-const WHY = {
-  robotic:{evidence:'34 patent families and 2 full-scale field trials, rising every year.', maturity:'Commercial cells exist; trials ran on full-length blades.', fit:'Needs fixturing per blade type; justified only on the main blade line.', quality:'Trials report consistent edge profile and enclosed dust extraction.'},
-  assisted:{evidence:'12 patent families, mostly before 2019. Little published since.', maturity:'Tools are available, but limited to operator support.', fit:'Works for any blade length and low volume, no fixturing.', quality:'Better ergonomics, but edge quality still depends on the operator.'},
-  process:{evidence:'Only 9 patent families, and filings stopped after 2021.', maturity:'Not proven past trials; rework reported on full-length blades.', fit:'Needs mould changes, but no extra station.', quality:'Removes the sanding step entirely: no dust, less scrap.'},
-};
-const PRESETS = {
-  'Balanced':{evidence:30, maturity:30, fit:20, quality:20},
-  'Low volume first':{evidence:10, maturity:10, fit:60, quality:20},
-  'Sustainability first':{evidence:15, maturity:15, fit:15, quality:55},
-};
+const CRITMAP = Object.fromEntries(CRIT.map(c=>[c.id,c]));
+const BOARD_W = {cycle:20, rework:15, payback:15, hse:15, trl:15, plants:10, evidence:10};
 
+/* Candidate projects for the Q1 2027 round. m: [estimate, low, high] */
+const PROJECTS = [
+  {id:'te', name:'Trailing edge finishing', plant:'Plant Aalborg', route:'Robotic finishing cell', capex:1400, merged:['Aalborg A-214','Hull H-087'],
+   m:{cycle:[2.1,1.4,2.5], rework:[6,3,8], payback:[22,16,36], hse:[18,12,22], trl:[7,6,7], plants:[3,3,3], evidence:[80,80,80]},
+   est:['payback'],
+   src:{cycle:'MES cycle-time export, Aalborg blade line 2, Q2–Q3 2026 (manual finishing: 3.4 h per blade). Robot cycle from 2 published full-scale trials.',
+        rework:'Quality NCR log 2026: 1 in 5 blades reworked at the trailing edge. Trials report 4–8 pts fewer.',
+        payback:'Capex from 2 integrator budget quotes (€1.2–1.6M). Savings from cycle time and rework at current volumes.',
+        hse:'HSE exposure log: 4 finishing stations, dust and vibration exposure per shift.',
+        trl:'Full-scale field trials published 2023–2024 (TRL 7). Not yet run on a 100 m+ blade (TRL 6 at the low end).',
+        plants:'Same blade family and finishing step in Aalborg, Hull and Le Havre.',
+        evidence:'8 of 10 figures from measured data or published trials. Payback is a budget estimate.'}},
+  {id:'rd', name:'Root-end drilling dust', plant:'Plant Le Havre', route:'Enclosed extraction at drilling station', capex:380, merged:['Le Havre L-031','Aalborg A-198'],
+   m:{cycle:[0.3,0.2,0.5], rework:[1,0,2], payback:[14,10,26], hse:[26,16,30], trl:[8,7,9], plants:[3,3,3], evidence:[85,85,85]},
+   est:[],
+   src:{cycle:'Cleaning time after drilling, MES Le Havre 2026.', rework:'Few rework cases linked to dust today.', payback:'Supplier quote €380k; savings mostly from cleaning time and PPE.',
+        hse:'HSE exposure log: highest dust exposure of any station in Le Havre and Aalborg.', trl:'Extraction systems in production in other composite industries (TRL 8–9).',
+        plants:'Same root-end drilling station in all three blade plants. Two plants raised it separately.', evidence:'Most figures measured on site.'}},
+  {id:'ply', name:'Ply layup verification', plant:'Plant Hull', route:'Laser projection with vision check', capex:950, merged:['Hull H-102'],
+   m:{cycle:[0.8,0.3,1.5], rework:[9,4,12], payback:[18,10,36], hse:[0,0,1], trl:[7,5,8], plants:[3,2,3], evidence:[70,70,70]},
+   est:['cycle'],
+   src:{cycle:'Estimated from manual inspection time at layup, Hull 2026.', rework:'Quality NCR log: wrinkles and misplaced plies are the largest rework cause at Hull.',
+        payback:'Vendor quote €950k; savings mainly from rework avoided.', hse:'No exposure change: inspection is not a hazardous task.',
+        trl:'In production in aerospace composites; blade-scale pilots published (TRL 7).', plants:'Hull and Aalborg confirmed; Le Havre mould layout to be checked.',
+        evidence:'7 of 10 figures measured. Cycle time is estimated.'}},
+  {id:'mr', name:'Mould release agent reduction', plant:'Plant Aalborg', route:'Semi-permanent release coating', capex:220, merged:['Aalborg S-017'],
+   m:{cycle:[0.4,0.1,1.2], rework:[1,0,4], payback:[26,12,40], hse:[6,3,14], trl:[6,5,8], plants:[3,3,3], evidence:[40,40,40]},
+   est:['cycle','payback','hse'],
+   src:{cycle:'Estimated: fewer release agent applications per mould cycle.', rework:'Small effect on surface defects reported by suppliers.',
+        payback:'Wide range: release agent use per blade is not logged in MES yet.', hse:'Estimated reduction in solvent (VOC) exposure.',
+        trl:'Coatings used in other composite moulding; limited blade-scale data (TRL 6).', plants:'All plants use the same release process.',
+        evidence:'Only 4 of 10 figures measured. Consumption data is the main gap.'}},
+  {id:'lr', name:'Lightning receptor assembly', plant:'Plant Aalborg', route:'Assembly jig for tip receptor', capex:160, merged:['Aalborg A-221'],
+   m:{cycle:[0.6,0.3,1.0], rework:[2,1,3], payback:[30,20,44], hse:[4,2,6], trl:[5,4,6], plants:[2,1,2], evidence:[45,45,45]},
+   est:['cycle','payback'],
+   src:{cycle:'Estimated: fitting today takes two operators for about 1.2 h.', rework:'Quality log: occasional receptor misalignment.', payback:'Jig is custom; cost from one internal estimate.',
+        hse:'Less work at height at the blade tip.', trl:'No published equivalent found; concept stage (TRL 5).', plants:'Aalborg and Hull; Le Havre uses a different tip design.',
+        evidence:'4–5 of 10 figures measured.'}},
+];
+/* Routes for trailing edge finishing, scored on the same criteria */
+const ROUTES = [
+  {id:'robotic', name:'Robotic cell', sub:'Force-controlled robot grinding and sanding', capex:1400, m:PROJECTS[0].m, est:['payback'], src:PROJECTS[0].src},
+  {id:'assisted', name:'Assisted tools', sub:'Hand-guided sanders and balancers', capex:120, note:'Our own attempt: Hull 2022, stopped', noteRec:'d-hu-22',
+   m:{cycle:[0.3,0.1,0.5], rework:[0.5,0,1], payback:[10,6,14], hse:[10,8,14], trl:[8,8,9], plants:[3,3,3], evidence:[75,75,75]}, est:[],
+   src:{cycle:'Plant Hull 2022 trial: no measurable change in cycle time.', rework:'Hull trial: rework unchanged.', payback:'Low capex, small savings.', hse:'Hull trial: less vibration, dust unchanged.', trl:'Tools on the market.', plants:'Usable in any plant.', evidence:'Measured in our own trial.'}},
+  {id:'process', name:'New process', sub:'Form the trailing edge in the mould', capex:2600,
+   m:{cycle:[2.4,1.5,2.8], rework:[3,0,8], payback:[40,24,60], hse:[22,18,28], trl:[4,3,6], plants:[1,1,3], evidence:[30,30,30]}, est:['cycle','payback'],
+   src:{cycle:'From consortium trial reports; not reproduced at full length.', rework:'Trials reported rework on full-length blades.', payback:'Requires new moulds.', hse:'Removes sanding entirely.', trl:'Trials stopped 2019 (TRL 4).', plants:'Needs mould changes per blade type.', evidence:'Mostly external, unrepeated trial data.'}},
+];
+const LENSES = [{id:null,name:'Board weights'},{id:'cycle',name:'Speed first'},{id:'payback',name:'Cost first'},{id:'hse',name:'Safety first'},{id:'rework',name:'Quality first'},{id:'trl',name:'Proven tech first'}];
+const NOTSEL = {
+  te:{why:'highest capex this round; payback still depends on budget quotes', trigger:'Revisit when integrator quotes are firm'},
+  rd:{why:'small cycle time gain; strength is safety', trigger:'Revisit if dust exposure limits tighten'},
+  ply:{why:'strong on rework, but removes no HSE exposure', trigger:'Revisit next round, or if layup rework passes 10%'},
+  mr:{why:'promising, but only 4 of 10 figures are measured; release agent use is not logged yet', trigger:'Re-score when MES consumption data is available (Q2 2027)'},
+  lr:{why:'TRL 5 and a 30-month payback; not ready', trigger:'Revisit if a supplier jig reaches TRL 7'},
+};
 const REVIEWERS = [
   {ab:'PR', cls:'pr', t:'Finishing lead · Production', d:'Owns finishing on the blade line', badge:['blue','Must review'], short:'Production'},
   {ab:'QA', cls:'qa', t:'Surface quality engineer · Quality', d:'Signs off the trailing edge finish', badge:['blue','Must review'], short:'Quality'},
   {ab:'IP', cls:'ip', t:'Patent engineer · IP team', d:'Novelty and freedom to operate', badge:['amber','Early check'], short:'IP team'},
 ];
-
+const BOARD = [{ab:'PM', t:'Innovation programme manager'},{ab:'GI', t:'Global innovation management'},{ab:'PR', t:'Production'}];
+const REVMAP = {PR:['pr','Production'],QA:['qa','Quality'],IP:['ip','IP team'],PM:['gi','Innovation programme'],GI:['gi','Global innovation']};
+const SEED_AUDIT = [
+  {v:'v3', date:'2 Dec 2026', text:'HSE raised from 10% to 15%; Plants lowered from 15% to 10%', reason:'2027 HSE target for all blade plants', status:'Approved by Selection board'},
+  {v:'v2', date:'14 Jun 2026', text:'Added Evidence confidence (10%)', reason:'Stop ranking projects on estimates alone', status:'Approved by Selection board'},
+  {v:'v1', date:'3 Mar 2026', text:'Initial criteria and scales', reason:'Taken from the innovation selection framework', status:'Approved by Selection board'},
+];
 const SEED_DECISIONS = [
-  {id:'d-lh-24', date:'Mar 2024', plant:'Plant Le Havre', topic:'Root-end bolt hole inspection', decision:'Automated vision inspection at the drilling station', why:'Removed the manual gauge step; inspection data now logged per blade', notChosen:'Manual gauge with digital logging: error rate unchanged in trial', status:'Approved', reviewers:['PR','QA'], tags:['Inspection']},
-  {id:'d-hu-22', date:'Sep 2022', plant:'Plant Hull', topic:'Trailing edge assisted sanding trial', decision:'Stop the trial after 10 weeks', why:'Ergonomics improved, but cycle time did not change. The bottleneck is consistency of the bond line, not operator effort.', notChosen:'Rolling out assisted tools to all lines', status:'Stopped', reviewers:['PR','QA'], tags:['Finishing','Negative result'],
+  {id:'d-hu-26', date:'Jun 2026', plant:'Plant Hull', topic:'Q3 2026 selection round', decision:'Funded: Vacuum bag leak detection', why:'Top on rework and payback; held under all lenses', notChosen:'Shell sanding dust: deferred until extraction quotes arrive', status:'Approved', reviewers:['PM','GI','PR'], hasReasoning:true},
+  {id:'d-lh-24', date:'Mar 2024', plant:'Plant Le Havre', topic:'Root-end bolt hole inspection', decision:'Automated vision inspection at the drilling station', why:'Removed the manual gauge step; inspection data now logged per blade', notChosen:'Manual gauge with digital logging: error rate unchanged in trial', status:'Approved', reviewers:['PR','QA'], hasReasoning:true},
+  {id:'d-hu-22', date:'Sep 2022', plant:'Plant Hull', topic:'Trailing edge assisted sanding trial', decision:'Stop the trial after 10 weeks', why:'Ergonomics improved, but cycle time did not change. The bottleneck is consistency of the bond line, not operator effort.', notChosen:'Rolling out assisted tools to all lines', status:'Stopped', reviewers:['PR','QA'], hasReasoning:true,
     expert:{who:'Process engineer · Plant Hull · 22 years in blade finishing', text:'The tools made the job easier on the body, but we still had to rework the same spots. If you want to fix finishing, fix the geometry of the bond line or take the human variation out.'}},
-  {id:'d-aa-21', date:'Jun 2021', plant:'Plant Aalborg', topic:'Web bonding adhesive dispensing', decision:'Robot-guided adhesive dispensing', why:'Adhesive use down, bead quality repeatable across shifts', notChosen:'Semi-automatic dispensing carts', status:'Approved', reviewers:['PR','QA','IP'], tags:['Bonding']},
-  {id:'d-gl-20', date:'Feb 2020', plant:'Global innovation management', topic:'In-mould trailing edge forming', decision:'Not pursued', why:'External trials showed rework on full-length blades; filings across the industry slowing', notChosen:'Joining an external consortium trial', status:'Not pursued', reviewers:['IP'], tags:['Finishing']},
+  {id:'d-aa-21', date:'Jun 2021', plant:'Plant Aalborg', topic:'Web bonding adhesive dispensing', decision:'Robot-guided adhesive dispensing', why:'Adhesive use down, bead quality repeatable across shifts', notChosen:'Semi-automatic dispensing carts', status:'Approved', reviewers:['PR','QA','IP']},
+  {id:'d-gl-20', date:'Feb 2020', plant:'Global innovation management', topic:'In-mould trailing edge forming', decision:'Not pursued', why:'External trials showed rework on full-length blades; filings across the industry slowing', notChosen:'Joining an external consortium trial', status:'Not pursued', reviewers:['PM']},
 ];
-
 const PIPE = [
-  {id:'te', t:'Trailing edge finishing', s:'Manual sanding of bond line after demoulding', by:'Shop floor · Blade line 2', plant:'Plant Aalborg', focus:true},
-  {id:'p2', t:'Ply layup verification', s:'Laser projection check of ply edges', by:'Quality', plant:'Plant Hull', stage:'Compare', ev:'High', upd:'2 days ago'},
-  {id:'p3', t:'Root-end drilling dust', s:'Dust exposure at root drilling station', by:'Shop floor · Root end', plant:'Plant Le Havre', stage:'Explore', ev:'Medium', upd:'4 days ago'},
-  {id:'p4', t:'Lightning receptor assembly', s:'Tip receptor fitting takes two operators', by:'Production', plant:'Plant Aalborg', stage:'Explore', ev:'Low', upd:'1 week ago'},
-  {id:'p5', t:'Mould release agent reduction', s:'Lower consumption and emissions', by:'Sustainability', plant:'Plant Aalborg', stage:'Need', ev:null, upd:'1 week ago'},
-  {id:'p6', t:'Vacuum bag leak detection', s:'Find leaks before infusion starts', by:'Shop floor · Moulding', plant:'Plant Hull', stage:'Decided', ev:'High', upd:'3 weeks ago'},
+  {id:'te', s:'Manual sanding of bond line after demoulding', by:'Shop floor · Blade line 2'},
+  {id:'rd', s:'Dust exposure at root drilling station', by:'Shop floor · Root end'},
+  {id:'ply', s:'Laser projection check of ply edges', by:'Quality'},
+  {id:'mr', s:'Lower consumption and emissions', by:'Sustainability'},
+  {id:'lr', s:'Tip receptor fitting takes two operators', by:'Production'},
+  {id:'vac', name:'Vacuum bag leak detection', plant:'Plant Hull', s:'Find leaks before infusion starts', by:'Shop floor · Moulding', stage:'Funded Q3 2026'},
 ];
-const STAGE_COL = {Need:'#a1a1aa', Capture:'#f59e0b', Explore:'#8b5cf6', Compare:'#3b82f6', Decided:'#16a34a', 'In review':'#0ea5e9'};
+const STAGE_COL = {Candidate:'#3b82f6', Funded:'#16a34a', 'Not funded':'#a1a1aa', 'In review':'#0ea5e9', 'Funded Q3 2026':'#16a34a'};
 
 /* ==================== State ==================== */
 const fresh = () => ({
-  view:'pipeline',
-  plant:'all',
-  ctxCollapsed:false,
+  view:'pipeline', plant:'all', ctxCollapsed:false,
   capture:{phase:'empty', msgs:[], requested:false},
   explore:{filter:'all', open:'robotic'},
-  weights:{...PRESETS['Balanced']},
-  showWeights:false,
-  reached:0, // 0 none, 1 capture done, 2 explored, 3 compared, 4 decided
+  cmpTab:'projects', slots:3, showHist:false,
+  weights:{...BOARD_W}, audit:JSON.parse(JSON.stringify(SEED_AUDIT)),
+  reached:0,
   decisions:JSON.parse(JSON.stringify(SEED_DECISIONS)),
-  sel:null,
-  memChat:[],
-  notes:0,
-  overlay:null,
-  busy:false,
+  sel:null, memChat:[], notes:0, overlay:null, busy:false,
+  db:{mode:null, phase:'idle', ans:['','','',''], src:null},
 });
 let S = fresh();
 
@@ -518,39 +647,89 @@ let S = fresh();
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const list = a => a.length<=1 ? (a[0]||'') : a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
+const pct = p => Math.round(p*100) + '%';
 function toast(msg, icon='checkcircle'){
   const el = document.createElement('div');
   el.className = 'toast'; el.innerHTML = ic(icon,'sm') + esc(msg);
   $('#toasts').appendChild(el);
-  setTimeout(() => { el.style.transition='opacity .3s'; el.style.opacity='0'; setTimeout(()=>el.remove(),300); }, 2800);
+  setTimeout(() => { el.style.transition='opacity .3s'; el.style.opacity='0'; setTimeout(()=>el.remove(),300); }, 3200);
 }
 function go(view){ S.view = view; S.overlay = null; render(); }
-function normW(){ const t = Object.values(S.weights).reduce((a,b)=>a+b,0) || 1; const o={}; for (const k in S.weights) o[k]=Math.round(S.weights[k]/t*100); return o; }
-function score(d){
-  const t = Object.values(S.weights).reduce((a,b)=>a+b,0) || 1;
-  let s = 0; CRITERIA.forEach(c => s += S.weights[c.id] * VAL[RATINGS[d][c.id]]);
-  return Math.round(s / (t*3) * 100);
+const selRec = () => S.decisions.find(d=>d.id==='d-sel-27');
+
+/* ==================== Scoring engine ==================== */
+const nval = (c, v) => Math.max(0, Math.min(100, CRITMAP[c].norm(v)));
+function scoreOf(item, w, vals){
+  let s=0, t=0;
+  CRIT.forEach(c => { const v = vals ? vals[c.id] : item.m[c.id][0]; s += w[c.id]*nval(c.id, v); t += w[c.id]; });
+  return s/t;
 }
-function ranked(){ return [...DIR_KEYS].sort((a,b)=>score(b)-score(a)); }
-function topReasons(d){
-  const w = normW();
-  const strong = CRITERIA.filter(c => RATINGS[d][c.id]==='High').sort((a,b)=>w[b.id]-w[a.id]).slice(0,2).map(c=>c.name.toLowerCase().replace('evidence from others','evidence').replace('technical maturity','maturity').replace('fit with low volume production','fit with low volume').replace('quality and sustainability','quality and sustainability'));
-  return strong.length ? 'strongest on ' + strong.join(' and ') : 'best overall balance';
+const rankItems = (items, w) => [...items].sort((a,b) => scoreOf(b,w) - scoreOf(a,w));
+const setKey = arr => arr.map(x=>x.id).sort().join();
+function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const SIMC = {};
+/* 1,000 scenarios: every weight varied ±50%, every figure drawn from its low–high range */
+function simulate(items, w, slots){
+  const key = items.map(i=>i.id).join()+'|'+slots+'|'+JSON.stringify(w);
+  if (SIMC[key]) return SIMC[key];
+  const r = rng(11), N = 1000, n = items.length;
+  const base = setKey(rankItems(items,w).slice(0,slots));
+  const res = {}; items.forEach(i => res[i.id] = {hist:Array(n).fill(0), inN:0});
+  let joint = 0;
+  for (let k=0; k<N; k++){
+    const ww = {}; CRIT.forEach(c => ww[c.id] = w[c.id]*(0.5 + r()));
+    const sc = items.map(i => { const vals = {}; CRIT.forEach(c => { const [, lo, hi] = i.m[c.id]; vals[c.id] = lo + (hi-lo)*r(); }); return {id:i.id, s:scoreOf(i, ww, vals)}; }).sort((a,b)=>b.s-a.s);
+    sc.forEach((x, idx) => { res[x.id].hist[idx]++; if (idx < slots) res[x.id].inN++; });
+    if (setKey(sc.slice(0,slots)) === base) joint++;
+  }
+  items.forEach(i => { const o = res[i.id]; o.hist = o.hist.map(h=>h/N); o.p = o.inN/N; });
+  return SIMC[key] = {res, joint:joint/N, N};
 }
-function pillFor(v, win){
-  if (v==='High') return `<span class="pill ${win?'blue':'blue'}">High</span>`;
-  if (v==='Medium') return `<span class="pill grey">Medium</span>`;
-  if (v==='Low') return `<span class="pill outline">Low</span>`;
-  return `<span class="pill outline">${v}</span>`;
+function lensW(f, base=S.weights){
+  if (!f) return {...base};
+  const o = {}, rest = 100 - base[f];
+  CRIT.forEach(c => o[c.id] = c.id===f ? 40 : base[c.id]*60/rest);
+  return o;
 }
-function teStage(){
-  const d = S.decisions.find(x=>x.id==='d-aa-te');
-  if (d) return d.status==='Approved' ? 'Decided' : 'In review';
-  return ['Capture','Explore','Compare','Compare','Decided'][S.reached] || 'Capture';
+function lensAgreement(items, slots){
+  const base = setKey(rankItems(items,S.weights).slice(0,slots));
+  return LENSES.filter(L => setKey(rankItems(items,lensW(L.id)).slice(0,slots)) === base).length;
+}
+function robLabel(p, inSel){
+  if (inSel) return p>=.9 ? ['Robust','green'] : p>=.8 ? ['Likely','blue'] : ['Contested','amber'];
+  return p<=.1 ? ['Robustly out','grey'] : p<=.2 ? ['Unlikely','grey'] : ['Contested','amber'];
+}
+function recommendation(items, slots, mode){
+  const w = S.weights, sim = simulate(items,w,slots), ranked = rankItems(items,w), sel = ranked.slice(0,slots);
+  const agree = lensAgreement(items, slots);
+  if (mode==='routes'){
+    const p = sim.res[sel[0].id].p;
+    return {ok:p>=.75, html:`<b>Best route: ${sel[0].name}.</b> It comes out best in ${pct(p)} of 1,000 scenarios and under ${agree} of 6 lenses.`,
+      meta:`Assisted tools are ruled out by our own Hull 2022 trial; the new process is the least proven (TRL 4).`};
+  }
+  const contested = ranked.filter(i => { const p = sim.res[i.id].p; return p>.2 && p<.8; });
+  if (sim.joint >= .75 && contested.length < 2)
+    return {ok:true, html:`<b>Fund ${list(sel.map(x=>x.name))}.</b> The selection holds in ${pct(sim.joint)} of 1,000 scenarios and under ${agree} of 6 lenses.`,
+      meta:`Scenarios vary every weight by ±50% and draw every figure from its range. Weights v3, set by the Selection board.`};
+  const sure = sel.filter(i => sim.res[i.id].p >= .8);
+  const pair = contested.length >= 2 ? contested.slice(0,2) : [ranked[slots-1], ranked[slots]];
+  const [a, b] = pair;
+  const fav = (x, y) => LENSES.filter(L => { const t = rankItems(items,lensW(L.id)).slice(0,slots).map(z=>z.id); return t.includes(x.id) && !t.includes(y.id); }).map(L=>L.name);
+  const fa = fav(a,b), fb = fav(b,a);
+  return {ok:false,
+    html:`<b>${sure.length?`Fund ${list(sure.map(x=>x.name))}. `:''}The last slot is contested</b> between ${a.name} (${pct(sim.res[a.id].p)}) and ${b.name} (${pct(sim.res[b.id].p)}).`,
+    meta:`${fa.length?`${list(fa)} favour ${a.name}`:''}${fa.length&&fb.length?'; ':''}${fb.length?`${list(fb)} favour ${b.name}`:''}. This is a board call, not a data call: the data cannot separate them.`};
+}
+
+/* ==================== Small renderers ==================== */
+function hist(h, slots){
+  const w=8, g=3, H=20;
+  return `<svg width="${h.length*(w+g)}" height="${H}" viewBox="0 0 ${h.length*(w+g)} ${H}" title="Rank distribution">${h.map((v,i)=>{const bh=Math.max(1.5,v*H);return `<rect x="${i*(w+g)}" y="${H-bh}" width="${w}" height="${bh}" rx="1.5" fill="${i<slots?'#1d5cf2':'#cbd5e1'}"/>`}).join('')}</svg>`;
 }
 function bars(arr, tone){
   const col = {green:'#22c55e', amber:'#f59e0b', red:'#ef4444'}[tone];
-  const max = 11, w=7, g=3, h=30;
+  const max=11, w=7, g=3, h=30;
   return `<svg width="${arr.length*(w+g)}" height="${h}" viewBox="0 0 ${arr.length*(w+g)} ${h}">${arr.map((v,i)=>{const bh=Math.max(2,v/max*h);return `<rect x="${i*(w+g)}" y="${h-bh}" width="${w}" height="${bh}" rx="1.5" fill="${col}" opacity="${0.45+0.55*(i/arr.length)}"/>`}).join('')}</svg>`;
 }
 function bladeSVG(){
@@ -575,13 +754,17 @@ function bladeSVG(){
     <line x1="22" y1="108" x2="22" y2="116" stroke="#9aa3b2"/><line x1="414" y1="108" x2="414" y2="116" stroke="#9aa3b2"/>
   </svg>`;
 }
+function revChips(d){
+  return d.reviewers.map(r => { const ok = !d.pending || !d.pending.includes(r); return `<span class="revchip ${ok?'ok':''}"><span class="ab ${REVMAP[r][0]}">${r}</span>${REVMAP[r][1]}<span class="st">${ok?ic('check','xs'):ic('clock','xs')}</span></span>`; }).join('');
+}
+const statusTone = s => s==='Approved'?'green':s==='In review'?'blue':(s==='Stopped'||s==='Not pursued')?'red':'grey';
 
 /* ==================== Sidebar ==================== */
 function renderSidebar(){
   const v = S.view;
   const item = (id, icon, label, extra='') => `<a class="${v===id?'active':''}" data-act="nav" data-v="${id}">${ic(icon)}${label}${extra}</a>`;
-  const done = n => S.reached>=n ? `<span class="done">${ic('check','xs')}</span>` : '';
-  const pending = S.decisions.filter(d=>d.status==='In review').length;
+  const done = ok => ok ? `<span class="done">${ic('check','xs')}</span>` : '';
+  const sr = selRec();
   $('#sidebar').innerHTML = `
     <div class="brand"><div class="logo">${LOGO}<span>ANKAR</span></div><button class="collapse" data-act="soon">${ic('panel')}</button></div>
     <div class="divider"></div>
@@ -592,10 +775,10 @@ function renderSidebar(){
     </nav>
     <div class="nav-label">Project selection</div>
     <nav class="nav">
-      ${item('capture','bulb','Capture', done(1))}
-      ${item('explore','search','Explore', done(2))}
-      ${item('compare','chart','Compare', done(3))}
-      ${item('remember','book','Remember', S.decisions.some(d=>d.id==='d-aa-te'&&d.status==='Approved') ? done(0) : '')}
+      ${item('capture','bulb','Capture', done(S.reached>=1))}
+      ${item('explore','search','Explore', done(S.reached>=2))}
+      ${item('compare','chart','Compare', done(!!sr))}
+      ${item('remember','book','Remember', done(sr && sr.debrief))}
     </nav>
     <div class="nav-label">Ankar tools</div>
     <nav class="nav">
@@ -612,25 +795,39 @@ function renderSidebar(){
     <div class="user"><div class="avatar">GC</div>Gustavo Costa</div>`;
 }
 
-/* ==================== Views ==================== */
+/* ==================== Pipeline ==================== */
+function stageOf(id){
+  const sr = selRec();
+  if (!sr) return 'Candidate';
+  const funded = sr.selected.some(x=>x.id===id);
+  if (sr.status!=='Approved') return 'In review';
+  return funded ? 'Funded' : 'Not funded';
+}
 function viewPipeline(){
-  const rows = PIPE.filter(r => S.plant==='all' || r.plant===S.plant).map(r => {
-    const stage = r.focus ? teStage() : r.stage;
-    const ev = r.focus ? (S.reached>=1 ? 'High' : null) : r.ev;
-    const evp = ev ? pillFor(ev) : '<span style="color:var(--faint)">Not assessed</span>';
-    const upd = r.focus ? 'Today' : r.upd;
-    return `<tr class="${r.focus?'focus':''}" data-act="row" data-id="${r.id}">
-      <td><div class="t">${r.t}</div><div class="s">${r.s}</div></td>
-      <td>${r.by}</td><td>${r.plant}</td>
+  const sr = selRec();
+  const rows = PIPE.map(r => {
+    const p = PROJECTS.find(x=>x.id===r.id);
+    const name = p ? p.name : r.name, plant = p ? p.plant : r.plant;
+    if (S.plant!=='all' && plant!==S.plant) return '';
+    const stage = p ? stageOf(p.id) : r.stage;
+    const sc = p ? `<b>${Math.round(scoreOf(p,S.weights))}</b><span style="color:var(--faint)"> / 100</span>` : '<span style="color:var(--faint)">Previous round</span>';
+    const mergedTxt = p && p.merged.length>1 ? `<div class="mg" title="${p.merged.join(', ')}">${ic('merge','xs')}${p.merged.length} needs merged from ${p.merged.length} plants</div>` : '';
+    return `<tr data-act="row" data-id="${r.id}">
+      <td><div class="t">${name}</div><div class="s">${r.s}</div>${mergedTxt}</td>
+      <td>${r.by}</td><td>${plant}</td>
       <td><span class="stage"><i style="background:${STAGE_COL[stage]}"></i>${stage}</span></td>
-      <td>${evp}</td><td style="color:var(--muted)">${upd}</td></tr>`;
+      <td>${sc}</td></tr>`;
   }).join('');
-  const nDec = 38 + (S.decisions.length - SEED_DECISIONS.length);
-  const feed = [...S.decisions].slice(0,5).map(d => {
-    const c = d.status==='Approved' ? ['#dcfce7','#15803d'] : d.status==='Stopped' || d.status==='Not pursued' ? ['#fee2e2','#b91c1c'] : ['#e0f2fe','#0369a1'];
+  const nDec = 38 + (sr?1:0);
+  const nReason = 31 + (sr && sr.debrief ? 1 : 0);
+  const feed = S.decisions.slice(0,5).map(d => {
+    const c = d.status==='Approved' ? ['#dcfce7','#15803d'] : (d.status==='Stopped'||d.status==='Not pursued') ? ['#fee2e2','#b91c1c'] : ['#e0f2fe','#0369a1'];
     const ab = d.plant.replace('Plant ','').slice(0,2).toUpperCase();
-    return `<div class="item" data-act="openrec" data-id="${d.id}" style="cursor:pointer"><div class="dot" style="background:${c[0]};color:${c[1]}">${ab}</div><div><div class="t">${d.topic}</div><div class="s">${d.plant} · ${d.date} · ${d.status}</div></div></div>`;
+    return `<div class="item" data-act="openrec" data-id="${d.id}"><div class="dot" style="background:${c[0]};color:${c[1]}">${ab}</div><div><div class="t">${d.topic}</div><div class="s">${d.plant} · ${d.date} · ${d.status}</div></div></div>`;
   }).join('');
+  const round = sr
+    ? `<div class="round"><div class="ri">${ic('checkcircle')}</div><div><div class="t">Q1 2027 selection round · ${sr.status==='Approved'?'decided':'with the board'}</div><div class="s">Funded: ${list(sr.selected.map(x=>x.name))}</div></div><button class="secondary" data-act="openrec" data-id="d-sel-27">${ic('book','sm')}Open decision record</button></div>`
+    : `<div class="round"><div class="ri">${ic('calendar')}</div><div><div class="t">Q1 2027 selection round · ${S.slots} funded slots</div><div class="s">5 candidates from 3 plants · 14 shop-floor needs merged into 9 topics · Board meets 17 Dec</div></div><button class="primary" data-act="nav" data-v="compare">Compare candidates ${ic('arrow','sm')}</button></div>`;
   return `
   <section class="panel" style="flex:1">
     <div class="panel-h"><h2>Innovation pipeline</h2><span class="sub">Needs and candidates across plants</span>
@@ -638,16 +835,17 @@ function viewPipeline(){
         <div class="select"><select class="input" style="padding:7px 34px 7px 12px;font-size:13.5px" data-act="plant">
           ${['all','Plant Aalborg','Plant Hull','Plant Le Havre'].map(p=>`<option value="${p}" ${S.plant===p?'selected':''}>${p==='all'?'All plants':p}</option>`).join('')}
         </select>${ic('chevdown','sm')}</div>
-        <button class="primary" data-act="nav" data-v="capture">${ic('plus','sm')}New idea</button>
+        <button class="secondary" data-act="nav" data-v="capture">${ic('plus','sm')}New idea</button>
       </div></div>
     <div class="panel-b">
+      ${round}
       <div class="kpis">
-        <div class="kpi"><div class="l">Open needs from the shop floor</div><div class="v">14</div><div class="s">6 raised this month</div></div>
-        <div class="kpi"><div class="l">Candidates in selection</div><div class="v">5</div><div class="s">Scored on the same criteria</div></div>
+        <div class="kpi"><div class="l">Shop-floor needs</div><div class="v">14</div><div class="s">Merged into 9 topics across plants</div></div>
+        <div class="kpi"><div class="l">Candidates this round</div><div class="v">5</div><div class="s">Scored on the board's 7 criteria</div></div>
         <div class="kpi"><div class="l">Decisions in shared memory</div><div class="v">${nDec}</div><div class="s">4 plants and global teams</div></div>
-        <div class="kpi"><div class="l">Past attempts surfaced</div><div class="v">${9 + (S.reached>=1?1:0)}</div><div class="s">Repeats avoided this year</div></div>
+        <div class="kpi"><div class="l">Reasoning captured</div><div class="v">${nReason}<span style="font-size:15px;color:var(--faint);font-weight:500"> / ${nDec}</span></div><div class="s">Records with a debrief, not just a result</div></div>
       </div>
-      <table class="ptable"><thead><tr><th>Topic</th><th>Raised by</th><th>Plant</th><th>Stage</th><th>Evidence</th><th>Updated</th></tr></thead><tbody>${rows||'<tr><td colspan=6 style="color:var(--muted)">No topics for this plant.</td></tr>'}</tbody></table>
+      <table class="ptable"><thead><tr><th>Topic</th><th>Raised by</th><th>Plant</th><th>Stage</th><th>Score</th></tr></thead><tbody>${rows||'<tr><td colspan=5 style="color:var(--muted)">No topics for this plant.</td></tr>'}</tbody></table>
     </div>
   </section>
   <section class="panel side">
@@ -665,6 +863,7 @@ function viewPipeline(){
   </section>`;
 }
 
+/* ==================== Capture ==================== */
 function ctxPanel(){
   if (S.ctxCollapsed) return `<section class="panel ctx-rail"><button class="icon-btn" data-act="ctx" title="Show project">${ic('panel')}</button><div class="vt">Configure · ${PROJECT.name}</div></section>`;
   return `<section class="panel" style="width:400px;flex-shrink:0">
@@ -686,23 +885,21 @@ function ctxPanel(){
       <button class="primary block" data-act="soon">${ic('folderplus','sm')}Add folder</button>
     </div></section>`;
 }
-
 function renderMsg(m, i){
   if (m.role==='user' && m.kind==='cad') return `<div class="msg user fade-in"><div class="bubble cad"><div class="h">blade_trailing_edge_rev_c.step <span class="pill blue" style="font-size:11.5px">CAD</span></div>${bladeSVG()}<p>${esc(m.text)}</p></div></div>`;
   if (m.role==='user') return `<div class="msg user fade-in"><div class="bubble text">${esc(m.text)}</div></div>`;
-  // assistant
   let body = '';
   if (m.steps) body += `<div class="steps">${m.steps.map(s=>`<div class="stp ${s.state==='wait'?'wait':''}"><span class="ic">${s.state==='done'?`<span class="okdot">${ic('check','xs')}</span>`:s.state==='run'?'<span class="spinner"></span>':ic('clock','xs')}</span><div>${s.t}${s.state==='done'?`<div class="res">${s.r}</div>`:''}</div></div>`).join('')}</div>`;
-  if (m.text!==undefined) body += `<div id="typed-${i}" class="${m.typing?'cursor':''}" style="${m.steps?'margin-top:12px':''}">${m.html||esc(m.text)}</div>`;
+  if (m.text!==undefined) body += `<div id="typed-${i}" class="${m.typing?'cursor':''}" style="${m.steps?'margin-top:12px':''}">${esc(m.text)}</div>`;
   if (m.kind==='directions' && !m.typing){
     body += `<div class="dirs fade-in">${DIR_KEYS.map(k=>{const d=DIRS[k];return `<div class="dir"><div class="t">${d.name}</div><div class="d">${d.short}</div><div class="c">${d.counts.patent} patents · ${d.counts.paper} papers${d.counts.internal?` · ${d.counts.internal} of yours`:''}</div></div>`}).join('')}</div>
       <div class="callout fade-in">${ic('history','sm')}<div><b>Found in your own records:</b> Plant Hull trialled assisted sanding on this step in 2022 and stopped it. <a data-act="openrec" data-id="d-hu-22">See the reasoning</a></div></div>
-      <div class="actions fade-in"><button class="pillbtn on" data-act="nav" data-v="explore">Explore directions</button><button class="pillbtn" data-act="nav" data-v="compare">Compare options</button></div>`;
+      <div class="actions fade-in"><button class="pillbtn on" data-act="nav" data-v="explore">Explore directions</button><button class="pillbtn" data-act="routes">Compare routes</button></div>`;
   }
+  if (m.go==='compare' && !m.typing) body += `<div class="actions fade-in"><button class="pillbtn on" data-act="nav" data-v="compare">Open the project ranking</button></div>`;
   if (m.cites && !m.typing) body += `<div style="margin-top:8px">${m.cites.map(c=>`<span class="cite" data-act="openrec" data-id="${c[0]}">${ic('link','xs')}${c[1]}</span>`).join('')}</div>`;
   return `<div class="msg fade-in"><div class="bubble" style="max-width:100%;width:100%"><div class="who"><span class="spark-dot">${ic('sparkles','xs')}</span>Ankar assistant</div>${body}</div></div>`;
 }
-
 function viewCapture(){
   const c = S.capture;
   const chat = c.phase==='empty'
@@ -710,7 +907,7 @@ function viewCapture(){
         <div class="suggest">
           <button class="hl" data-act="cad">${ic('paperclip','sm')}Attach the trailing edge drawing and ask where to go next</button>
           <button data-act="ask" data-q="Summarise my uploaded documents">${ic('filetext','sm')}Summarise my uploaded documents</button>
-          <button data-act="ask" data-q="Have we tried automating trailing edge finishing before?">${ic('history','sm')}Have we tried this before?</button>
+          <button data-act="ask" data-q="Which route should we take to most feasibly automate our blade manufacturing?">${ic('bulb','sm')}Which route to automate blade manufacturing?</button>
         </div></div>`
     : `<div class="chat-inner">${c.msgs.map(renderMsg).join('')}</div>`;
   const side = c.phase==='done' ? `
@@ -729,13 +926,14 @@ function viewCapture(){
     <div class="chat" id="chat">${chat}</div>
     <div class="composer-wrap">
       <div class="composer"><textarea id="prompt" placeholder="Describe your idea or attach a drawing" rows="1"></textarea>
-        <div class="row"><button class="icon-btn" data-act="soon" title="Knowledge">${ic('book')}</button><button class="icon-btn" data-act="cad" title="Attach drawing">${ic('paperclip')}</button><button class="icon-btn" data-act="soon">${ic('bulb')}</button><span style="flex:1"></span><button class="icon-btn" data-act="soon">${ic('mic')}</button><button class="send" id="sendbtn" data-act="send">${ic('send')}</button></div>
+        <div class="row"><button class="icon-btn" data-act="soon">${ic('book')}</button><button class="icon-btn" data-act="cad" title="Attach drawing">${ic('paperclip')}</button><button class="icon-btn" data-act="soon">${ic('bulb')}</button><span style="flex:1"></span><button class="icon-btn" data-act="soon">${ic('mic')}</button><button class="send" id="sendbtn" data-act="send">${ic('send')}</button></div>
       </div>
       <div class="disclaimer">Ankar uses AI. Verify outputs. <u>Learn more</u></div>
     </div>
   </section>${side}`;
 }
 
+/* ==================== Explore ==================== */
 function viewExplore(){
   const f = S.explore.filter;
   const tot = k => DIR_KEYS.reduce((a,d)=>a+DIRS[d].counts[k],0);
@@ -746,7 +944,8 @@ function viewExplore(){
     const body = open ? `<div class="dbody fade-in">
       <div>
         <div class="stats"><div class="stat"><div class="v">${d.counts.patent}</div><div class="l">Patents</div></div><div class="stat"><div class="v">${d.counts.paper}</div><div class="l">Papers</div></div><div class="stat"><div class="v">${d.counts.internal}</div><div class="l">Yours</div></div></div>
-        <div class="why"><h4>Why "${d.signal}"</h4><ul>${d.reasoning.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+        <div class="why"><h4>Why "${d.signal}" · ${d.conf}</h4><ul>${d.reasoning.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+        <div class="conf-note">${ic('alert','xs')}<span>Inferred from filings and publications. Many process improvements are kept as trade secrets, so fewer filings can mean less disclosure, not less work.</span></div>
       </div>
       <div><div class="why"><h4>Sources${f!=='all'?` · ${f==='internal'?'your projects':f+'s'}`:''}</h4></div>
         ${srcs.length?srcs.map(s=>`<div class="src" ${s.rec?`data-act="openrec" data-id="${s.rec}" style="cursor:pointer"`:''}><span class="tag ${s.type}">${s.type==='internal'?'Yours':s.type}</span><div><div class="st">${s.t}</div><div class="sm">${s.o} · ${s.y}</div></div><span class="ext">${ic('ext','sm')}</span></div>`).join(''):`<div style="color:var(--muted);font-size:13.5px;padding:8px 0">No ${f==='internal'?'internal projects':f+'s'} found for this direction.${f==='internal'?' Nobody in your plants has tried it yet.':''}</div>`}
@@ -764,80 +963,153 @@ function viewExplore(){
       <div class="filters">${chip('all','All sources',tot('patent')+tot('paper')+tot('internal'))}${chip('patent','Patents',tot('patent'))}${chip('paper','Literature',tot('paper'))}${chip('internal','Your projects',tot('internal'))}</div>
       ${cards}
     </div>
-    <div class="foot"><span class="note">${ic('link','sm')}Every signal links to its sources</span><button class="primary" data-act="nav" data-v="compare">Compare options ${ic('arrow','sm')}</button></div>
+    <div class="foot"><span class="note">${ic('link','sm')}Every signal links to its sources</span><button class="primary" data-act="routes">Compare routes ${ic('arrow','sm')}</button></div>
   </section>`;
 }
 
-function compareTop(){
-  const r = ranked(), win = r[0], w = normW();
-  const th = DIR_KEYS.map(k=>`<th class="${k===win?'win':''}">${DIRS[k].name}</th>`).join('');
-  const rows = CRITERIA.map(c => `<tr><td class="crit">${c.name}<span class="w">${w[c.id]}%</span><small>${c.hint}</small></td>${DIR_KEYS.map(k=>`<td class="cell ${k===win?'win':''}" data-act="cell" data-k="${k}" data-c="${c.id}">${pillFor(RATINGS[k][c.id])}</td>`).join('')}</tr>`).join('');
-  const past = `<tr><td class="crit">Our own past attempts<small>Informational, links to decision memory</small></td>${DIR_KEYS.map(k=>`<td class="${k===win?'win':''}" ${RATINGS[k].past==='One'?'data-act="openrec" data-id="d-hu-22" style="cursor:pointer"':''}><span class="pill outline">${RATINGS[k].past}</span>${RATINGS[k].past==='One'?' <span style="font-size:12px;color:var(--muted)">Hull 2022, stopped</span>':''}</td>`).join('')}</tr>`;
-  const total = `<tr class="total"><td>Weighted score</td>${DIR_KEYS.map(k=>`<td class="${k===win?'win':''}"><span class="score">${score(k)}</span><span style="color:var(--faint);font-weight:500"> / 100</span><div class="bar"><i style="width:${score(k)}%"></i></div></td>`).join('')}</tr>`;
-  return `<table class="ctable"><thead><tr><th>Criteria</th>${th}</tr></thead><tbody>${rows}${past}${total}</tbody></table>
-      <div class="suggestion">${ic('checkcircle')}<div><b>Suggested:</b> ${DIRS[win].name}, ${topReasons(win)}<div style="font-size:12.5px;color:var(--muted)">${score(win)-score(r[1])} points ahead of ${DIRS[r[1]].name}. Click any rating to see why.</div></div>
-        <div class="btns"><button class="secondary" data-act="weights">${ic('sliders','sm')}${S.showWeights?'Hide weights':'Adjust weights'}</button><button class="secondary" data-act="sources">${ic('link','sm')}See sources</button></div></div>`;
+/* ==================== Compare ==================== */
+function scoreTable(items, slots, mode){
+  const w = S.weights, sim = simulate(items,w,slots), ranked = rankItems(items,w);
+  const head = `<tr><th style="text-align:center">#</th><th>${mode==='projects'?'Project · best route':'Route'}</th>${CRIT.map(c=>`<th class="mh" title="${esc(c.name+': '+c.scale)}">${c.short}<small>${Math.round(w[c.id])}%</small></th>`).join('')}<th>Score</th><th>${mode==='projects'?`Funded in`:'Best in'}</th></tr>`;
+  const rows = ranked.map((it, idx) => {
+    const inSel = idx < slots, r = sim.res[it.id], lab = robLabel(r.p, inSel), sc = scoreOf(it, w);
+    const sub = mode==='projects' ? `${it.route} · ${it.plant}` : it.sub;
+    const tags = (it.merged && it.merged.length>1 ? `<div class="mg">${ic('merge','xs')}${it.merged.length} needs merged</div> ` : '')
+               + (it.note ? `<div class="mg warn" data-act="openrec" data-id="${it.noteRec}">${ic('history','xs')}${it.note}</div>` : '');
+    let row = `<tr class="${inSel?'in':''}"><td class="rk">${idx+1}</td>
+      <td class="pn" data-act="proj" data-mode="${mode}" data-id="${it.id}"><div class="t">${it.name}</div><div class="s">${sub}</div>${tags}</td>
+      ${CRIT.map(c => { const [m, lo, hi] = it.m[c.id]; const n = nval(c.id, m); const est = (it.est||[]).includes(c.id);
+        return `<td class="mc" data-act="metric" data-mode="${mode}" data-id="${it.id}" data-c="${c.id}" style="background:rgba(29,92,242,${(n/100*0.16).toFixed(3)})"><div class="mv">${c.fmt(m)}${est?'<span class="est" title="Estimate"></span>':''}</div>${c.rf && lo!==hi ? `<div class="mr">${c.rf(lo,hi)}</div>` : ''}</td>`; }).join('')}
+      <td><b class="score">${Math.round(sc)}</b><div class="bar"><i style="width:${sc}%"></i></div></td>
+      <td><div class="rob"><span class="pill ${lab[1]}" style="min-width:52px;justify-content:center">${pct(r.p)}</span>${hist(r.hist, slots)}</div><div class="rl">${lab[0]}</div></td></tr>`;
+    if (idx===slots-1 && idx<ranked.length-1) row += `<tr class="fund"><td colspan="${CRIT.length+4}"><div><span>${mode==='projects'?`Funding line · ${slots} slots`:'Recommended route'}</span></div></td></tr>`;
+    return row;
+  }).join('');
+  return `<table class="stable"><thead>${head}</thead><tbody>${rows}</tbody></table>
+    <div class="legend"><span><span class="sw"></span>Darker cell = higher score on the board's scale</span><span><span class="est" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#f59e0b;margin-right:5px"></span>Estimate, not measured</span><span>Small numbers = low–high range</span><span>${hist([.1,.6,.3,0,0],1)} Rank distribution over 1,000 scenarios</span><span style="margin-left:auto">Click any figure for its source</span></div>`;
+}
+function lensCard(items, slots, mode){
+  const base = rankItems(items, S.weights);
+  const by = LENSES.map(L => rankItems(items, lensW(L.id)).map(x=>x.id));
+  const agree = lensAgreement(items, slots);
+  return `<div class="card"><h3>${ic('layers','sm')}Stress test</h3><div class="cs">Rank under 6 lenses. Each lens gives one criterion 40% and scales the rest. ${mode==='projects'?'Blue = inside the funding line.':'Blue = best route.'}</div>
+    <table class="lens"><thead><tr><th></th>${LENSES.map(L=>`<th>${L.name.replace(' first','')}</th>`).join('')}</tr></thead>
+    <tbody>${base.map(it=>`<tr><td title="${esc(it.name)}">${it.name}</td>${by.map(r=>{const k=r.indexOf(it.id);return `<td><span class="rkc ${k<slots?'in':''}">${k+1}</span></td>`}).join('')}</tr>`).join('')}</tbody></table>
+    <div style="font-size:13px;margin-top:10px;color:${agree===6?'var(--green)':'var(--amber)'};font-weight:500;display:flex;gap:6px;align-items:center">${ic(agree===6?'checkcircle':'alert','sm')}Same ${mode==='projects'?'funded set':'best route'} under ${agree} of 6 lenses</div></div>`;
+}
+function weightsCard(){
+  const pending = S.audit.filter(a=>a.status.startsWith('Pending')).length;
+  return `<div class="card"><h3>${ic('lock','sm')}Criteria weights<span class="pill grey" style="margin-left:auto;font-size:11.5px">Set by Selection board · v3</span></h3>
+    <div class="cs">Locked for this round, so the ranking can't be tuned to a favourite. Changes go to the board with a reason.</div>
+    ${CRIT.map(c=>`<div class="wl"><div>${c.name}<small>${c.scale}</small></div><div class="wb"><i style="width:${S.weights[c.id]*2.5}%"></i></div><b>${S.weights[c.id]}%</b></div>`).join('')}
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="secondary sm" data-act="propose">${ic('pen','sm')}Propose a change</button><button class="secondary sm" data-act="hist">${ic('history','sm')}History (${S.audit.length})${pending?` · ${pending} pending`:''}</button></div>
+    ${S.showHist?`<div class="audit fade-in">${S.audit.map(a=>`<div class="a"><b>${a.v}</b> · ${a.date} · ${esc(a.text)}<br><span>Reason: ${esc(a.reason)} · ${a.status}</span></div>`).join('')}</div>`:''}
+  </div>`;
 }
 function viewCompare(){
-  const w = normW();
-  const weights = S.showWeights ? `<div class="weights fade-in"><h4>Criteria weights</h4><p>Set by your team. Plugs into your own selection framework, and every change is logged with the decision.</p>
-    ${CRITERIA.map(c=>`<div class="wrow"><span>${c.name}</span><input type="range" min="0" max="100" value="${S.weights[c.id]}" data-act="weight" data-c="${c.id}"><span class="pct">${w[c.id]}%</span></div>`).join('')}
-    <div class="presets"><span style="font-size:12.5px;color:var(--muted);padding:3px 4px">Presets:</span>${Object.keys(PRESETS).map(p=>`<button data-act="preset" data-p="${p}">${p}</button>`).join('')}</div></div>` : '';
+  const proj = S.cmpTab==='projects';
+  const items = proj ? PROJECTS : ROUTES, slots = proj ? S.slots : 1, mode = proj ? 'projects' : 'routes';
+  const rec = recommendation(items, slots, mode);
+  const tabs = `<div class="tabs"><button class="${proj?'on':''}" data-act="tab" data-t="projects">Projects<small>Q1 2027 round</small></button><button class="${!proj?'on':''}" data-act="tab" data-t="routes">Routes<small>Trailing edge finishing</small></button></div>`;
+  const slotSel = proj ? `<div class="seg">Funded slots<div class="tabs">${[2,3,4].map(n=>`<button class="${S.slots===n?'on':''}" data-act="slots" data-n="${n}">${n}</button>`).join('')}</div></div>` : '';
+  const sr = selRec();
   return `<section class="panel" style="flex:1">
-    <div class="panel-h"><h2>Compare candidates</h2><span class="sub" style="margin-left:auto">Criteria and weights set by your team</span></div>
+    <div class="panel-h"><h2>Compare</h2>${tabs}<div class="right">${slotSel}</div></div>
     <div class="panel-b" id="cmp">
-      <div id="cmpTop">${compareTop()}</div>
-      ${weights}
+      <div class="recb ${rec.ok?'ok':'warn'}">${ic(rec.ok?'shield':'alert')}<div>${rec.html}<div class="meta">${rec.meta}</div></div></div>
+      ${scoreTable(items, slots, mode)}
+      <div class="cols">${lensCard(items, slots, mode)}${weightsCard()}</div>
     </div>
-    <div class="foot"><span class="note">${ic('users','sm')}Reviewers: Production, Quality, IP team</span><button class="primary" data-act="decide">${ic('book','sm')}Record decision</button></div>
+    <div class="foot">${proj
+      ? `<span class="note">${ic('users','sm')}Decision board: Innovation programme, Global innovation, Production</span>${sr?`<button class="secondary" data-act="openrec" data-id="d-sel-27">${ic('book','sm')}Open recorded selection</button>`:`<button class="primary" data-act="decide">${ic('book','sm')}Record selection</button>`}`
+      : `<span class="note">${ic('link','sm')}The best route's figures feed Trailing edge finishing in the project ranking</span><button class="primary" data-act="tab" data-t="projects">Back to projects ${ic('arrow','sm')}</button>`}
+    </div>
   </section>`;
 }
 
-function recCard(d){
-  const sc = d.status==='Approved'?'green':d.status==='In review'?'blue':d.status==='Stopped'||d.status==='Not pursued'?'red':'grey';
-  return `<div class="rec ${S.sel===d.id?'on':''}" data-act="sel" data-id="${d.id}"><div class="m">${ic('factory','xs')}${d.plant} · ${d.date}<span class="pill ${sc}">${d.status}</span></div><div class="t">${d.topic}</div><div class="d">${d.decision}</div></div>`;
+/* ==================== Remember ==================== */
+function draftAnswers(rec){
+  const s = rec.selected.map(x=>x.name);
+  return [
+    `${s[0]} led the round on the board's weights and kept its place under every lens. ${list(s.slice(1))} held a funded slot in most scenarios; the 2027 HSE target settled the order.`,
+    rec.notSel.map(n=>`${n.name}: ${n.why}.`).join(' '),
+    `If the robotic cell quotes come in above €1.8M, trailing edge payback passes 30 months and we re-run the round. ${rec.notSel.map(n=>n.trigger+'.').join(' ')}`,
+    `Le Havre and Aalborg had raised the same root-end dust need separately; merged, it covers all three blade plants. Hull's 2022 trial stopped us funding assisted tools for the trailing edge.`,
+  ];
 }
-function revChips(d){
-  const map = {PR:['pr','Production'],QA:['qa','Quality'],IP:['ip','IP team']};
-  return d.reviewers.map(r=>{const ok = !d.pending || !d.pending.includes(r); return `<span class="revchip ${ok?'ok':''}"><span class="ab ${map[r][0]}">${r}</span>${map[r][1]}<span class="st">${ok?ic('check','xs'):ic('clock','xs')}</span></span>`}).join('');
+const DQ = ['What did we decide, and what tipped it?','What did we rule out, and why?','What would make us change our mind?','What do we know now that we did not before?'];
+function debriefCard(rec){
+  const d = S.db;
+  const modeBtn = (m, icon, label) => `<button class="${d.mode===m?'on':''}" data-act="dbmode" data-m="${m}">${ic(icon,'sm')}${label}</button>`;
+  let work = '';
+  if (d.mode==='notes' && d.phase==='working') work = `<div class="working"><span class="spinner"></span><div><b>Selection board minutes · 17 Dec 2026.docx</b><div style="font-size:12.5px;color:var(--muted)">Pulling out the decision, objections and conditions…</div></div></div>`;
+  if (d.mode==='voice' && d.phase==='working') work = `<div class="rec-ui"><span class="dot"></span><b id="rtime">0:00</b><div class="wave">${Array.from({length:42},(_,i)=>`<i style="animation-delay:${(i%7)*.11}s"></i>`).join('')}</div><span style="font-size:12.5px;color:var(--muted)">Recording…</span></div>`;
+  if (d.mode==='voice' && d.phase==='transcribing') work = `<div class="working"><span class="spinner"></span>Transcribing and sorting into the four questions…</div>`;
+  if (d.mode==='voice' && d.phase==='ready') work = `<div class="transcript">“Quick note after the board. Trailing edge was never in doubt. The argument was root-end versus ply, and HSE settled it because of the 2027 target. Mould release we liked, but we're not funding on estimates…” <span style="font-style:normal;color:var(--faint)">· 0:42</span></div>`;
+  if (d.mode==='notes' && d.phase==='ready') work = `<div class="working" style="background:#f3fcf6;border-color:#b9ebcb">${ic('checkcircle','sm')}<div>Drafted from <b>Selection board minutes · 17 Dec 2026.docx</b>. Check and edit before saving.</div></div>`;
+  const srcTag = d.phase==='ready' ? (d.mode==='notes' ? '<small>From minutes</small>' : d.mode==='voice' ? '<small>From voice note</small>' : '') : '';
+  const fields = (d.mode==='type' || d.phase==='ready') ? DQ.map((q,i)=>`<div class="qa"><label>${i+1}. ${q}${srcTag}</label><textarea class="input" id="db${i}">${esc(d.ans[i])}</textarea></div>`).join('')
+    + `<div style="display:flex;justify-content:flex-end;gap:8px"><button class="primary" data-act="dbsave">${ic('book','sm')}Save reasoning to record</button></div>` : '';
+  return `<div class="debrief fade-in"><h4>${ic('pen','sm')}Capture the reasoning while it's fresh</h4>
+    <div class="cs">Four questions, about five minutes. Start from the board minutes or a voice note, then check it.</div>
+    <div class="modes">${modeBtn('notes','filetext','Draft from meeting minutes')}${modeBtn('voice','mic','Record a voice note')}${modeBtn('type','pen','Type it')}</div>
+    ${work}${fields}</div>`;
+}
+function recordBody(d){
+  if (d.type==='selection'){
+    return `<div class="kv">
+      <div class="k">Round</div><div>${d.topic} · ${d.slots} funded slots</div>
+      <div class="k">Funded</div><div class="fund-list">${d.selected.map(x=>`<div class="fund-item"><span class="pill green">${ic('check','xs')}</span><span class="n">${x.name}</span><span class="x">score ${x.score} · funded in ${x.p} of scenarios</span></div>`).join('')}</div>
+      <div class="k">Not funded</div><div>${d.notSel.map(n=>`<div class="ns"><b>${n.name}</b> · score ${n.score}<br>${n.why.charAt(0).toUpperCase()+n.why.slice(1)}.<br><span class="tr">${ic('refresh','xs')}${n.trigger}</span></div>`).join('')}</div>
+      <div class="k">Why</div><div>${d.why} <a class="ghost" data-act="nav" data-v="compare">see scorecard</a></div>
+      <div class="k">Weights</div><div>v3 · set by Selection board, 2 Dec 2026</div>
+      <div class="k">Reviewed by</div><div>${revChips(d)}</div>
+      <div class="k">Date</div><div>${d.date}</div>
+    </div>`;
+  }
+  return `<div class="kv">
+      <div class="k">Topic</div><div>${d.topic}</div>
+      <div class="k">Decision</div><div><b>${d.decision}</b></div>
+      <div class="k">Why</div><div>${d.why}</div>
+      <div class="k">Not chosen</div><div>${d.notChosen}</div>
+      <div class="k">Reviewed by</div><div>${revChips(d)}</div>
+      <div class="k">Date</div><div>${d.date}</div>
+    </div>`;
 }
 function viewRemember(){
   if (!S.sel) S.sel = S.decisions[0].id;
   const d = S.decisions.find(x=>x.id===S.sel) || S.decisions[0];
-  const sc = d.status==='Approved'?'green':d.status==='In review'?'blue':d.status==='Stopped'||d.status==='Not pursued'?'red':'grey';
-  const mini = d.scores ? `<div class="k">Scorecard</div><div class="mini-score">${d.scores.map(s=>`<span class="${s.w?'w':''}">${s.n} ${s.v}</span>`).join('')}<span style="background:none;color:var(--muted)">weights: ${d.weightsTxt}</span></div>` : '';
   const notes = (d.notes||[]).map(n=>`<div class="expert fade-in"><div class="who2">Reasoning note · Gustavo Costa · just now</div>${esc(n)}</div>`).join('');
+  const reasoning = d.debrief ? `<div class="reasoning fade-in"><h4>${ic('pen','xs')}Reasoning · captured ${d.debriefSrc}</h4>${DQ.map((q,i)=>`<div class="q">${q}</div><div class="a">${esc(d.debrief[i])}</div>`).join('')}</div>` : '';
+  const capture = d.type==='selection' && !d.debrief ? debriefCard(d) : '';
   const chat = S.memChat.length ? `<div class="later">TWO YEARS LATER</div>${S.memChat.map((m,i)=>renderMsg(m,'m'+i)).join('')}` : '';
+  const sr = selRec();
+  const dueItems = [];
+  if (sr && !sr.debrief) dueItems.push(`<div class="d" data-act="sel" data-id="d-sel-27"><div><b>Q1 2027 selection round</b><small>Board decision · capture the reasoning</small></div>${ic('chevright','sm')}</div>`);
+  dueItems.push(`<div class="d" data-act="remind"><div><b>Vacuum bag leak detection pilot</b><small>Plant Hull · pilot ended · Process engineer · due in 3 days</small></div>${ic('bell','sm')}</div>`);
+  const remaining = MEM_QS.filter(q=>!S.memChat.some(m=>m.text===q.q));
   return `<section class="panel rlist">
-    <div class="panel-h"><h2>Decision memory</h2><span class="sub" style="margin-left:auto">${38 + S.decisions.length - SEED_DECISIONS.length} records</span></div>
+    <div class="panel-h"><h2>Decision memory</h2><span class="sub" style="margin-left:auto">${38 + (sr?1:0)} records</span></div>
     <div class="panel-b">
+      <div class="due"><h4>${ic('clock','xs')}Debriefs due</h4>${dueItems.join('')}</div>
       <div class="search">${ic('search','sm')}<input placeholder="Search decisions, reasons, plants"></div>
-      ${S.decisions.map(recCard).join('')}
+      ${S.decisions.map(x=>`<div class="rec ${S.sel===x.id?'on':''}" data-act="sel" data-id="${x.id}"><div class="m">${ic('factory','xs')}${x.plant} · ${x.date}<span class="pill ${statusTone(x.status)}">${x.status}</span></div><div class="t">${x.topic}${(x.debrief||x.hasReasoning)?`<span title="Reasoning captured">${ic('pen','xs')}</span>`:''}</div><div class="d">${x.decision}</div></div>`).join('')}
       <div style="font-size:12.5px;color:var(--faint);text-align:center;padding:6px">+ ${38 - SEED_DECISIONS.length} older records from 4 plants</div>
     </div></section>
   <section class="panel" style="flex:1">
     <div class="panel-h"><h2>Remember</h2><span class="sub" style="margin-left:auto">Keep the reasoning, not just the result</span></div>
     <div class="panel-b" id="mem">
       <div class="record">
-        <div class="h">${ic('book')}<h3>Decision record · ${d.plant}</h3><span class="pill ${sc}" style="margin-left:auto">${d.status==='Approved'?ic('checkcircle','xs'):''}${d.status}</span></div>
-        <div class="kv">
-          <div class="k">Topic</div><div>${d.topic}</div>
-          <div class="k">Decision</div><div><b>${d.decision}</b></div>
-          <div class="k">Why</div><div>${d.why}${d.scores?' <a class="ghost" data-act="nav" data-v="compare">see scorecard</a>':''}</div>
-          <div class="k">Not chosen</div><div>${d.notChosen}</div>
-          ${mini}
-          <div class="k">Reviewed by</div><div>${revChips(d)}</div>
-          <div class="k">Date</div><div>${d.date}</div>
-        </div>
+        <div class="h">${ic('book')}<h3>Decision record · ${d.plant}</h3><span class="pill ${statusTone(d.status)}" style="margin-left:auto">${d.status==='Approved'?ic('checkcircle','xs'):''}${d.status}</span></div>
+        ${recordBody(d)}
         ${d.expert?`<div class="expert"><div class="who2">Expert reasoning · ${d.expert.who}</div>“${d.expert.text}”</div>`:''}
-        ${notes}
-        <div class="note-box"><input class="input" id="noteIn" style="font-size:13.5px;padding:8px 12px" placeholder="Add to the reasoning: what made you choose this, or rule something out?"><button class="secondary" data-act="addnote">${ic('pen','sm')}Add note</button></div>
+        ${reasoning}${capture}${notes}
+        ${d.type!=='selection'||d.debrief?`<div class="note-box"><input class="input" id="noteIn" style="font-size:13.5px;padding:8px 12px" placeholder="Add to the reasoning: what made you choose this, or rule something out?"><button class="secondary" data-act="addnote">${ic('pen','sm')}Add note</button></div>`:''}
       </div>
       ${chat}
-      <div id="memAnchor"></div>
     </div>
     <div class="composer-wrap" style="padding-top:8px">
-      ${MEM_QS.some(q=>!S.memChat.some(m=>m.text===q.q))?`<div class="suggest" style="margin:0 0 10px">${MEM_QS.filter(q=>!S.memChat.some(m=>m.text===q.q)).map(q=>`<button data-act="memask" data-q="${esc(q.q)}">${ic('history','sm')}${q.q}</button>`).join('')}</div>`:''}
+      ${remaining.length && !capture?`<div class="suggest" style="margin:0 0 10px">${remaining.map(q=>`<button data-act="memask" data-q="${esc(q.q)}">${ic('history','sm')}${q.q}</button>`).join('')}</div>`:''}
       <div class="composer"><textarea id="memprompt" placeholder="Ask what was tried before, and why" rows="1"></textarea>
         <div class="row"><button class="icon-btn" data-act="soon">${ic('book')}</button><span style="flex:1"></span><button class="send on" data-act="memsend">${ic('send')}</button></div></div>
       <div class="disclaimer">Answers cite decision records across all plants.</div>
@@ -845,27 +1117,24 @@ function viewRemember(){
   </section>`;
 }
 
+/* ==================== Configure ==================== */
 function viewFramework(){
-  const w = normW();
   return `<section class="panel" style="flex:1">
     <div class="panel-h"><h2>Configure selection</h2><span class="sub">How candidates are scored, who decides, and where knowledge comes from</span></div>
     <div class="panel-b"><div class="grid2">
-      <div class="card"><h3>Selection criteria</h3><div class="cs">Your framework, applied the same way to every candidate in every plant.</div>
-        ${CRITERIA.map(c=>`<div class="wrow" style="grid-template-columns:1fr 160px 44px"><span><b style="font-weight:500">${c.name}</b><br><span style="font-size:12px;color:var(--muted)">${c.hint}</span></span><input type="range" min="0" max="100" value="${S.weights[c.id]}" data-act="weight" data-c="${c.id}"><span class="pct">${w[c.id]}%</span></div>`).join('')}
-        <div style="display:flex;gap:8px;margin-top:10px"><button class="secondary" data-act="soon">${ic('plus','sm')}Add criterion</button><button class="secondary" data-act="soon">${ic('upload','sm')}Import from your framework</button></div>
-      </div>
+      ${weightsCard()}
       <div class="card"><h3>Decision board</h3><div class="cs">The right people at each step, without overextending the board.</div>
         <div class="board-stage"><div class="sn">Capture</div><div><span class="revchip ok"><span class="ab gi">IC</span>Innovation consultant</span></div></div>
-        <div class="board-stage"><div class="sn">Compare</div><div><span class="revchip ok"><span class="ab pr">PR</span>Production</span><span class="revchip ok"><span class="ab qa">QA</span>Quality</span><span class="revchip"><span class="ab ip">IP</span>IP team · early check</span></div></div>
-        <div class="board-stage"><div class="sn">Approve</div><div><span class="revchip ok"><span class="ab gi">PM</span>Innovation program manager</span><span class="revchip ok"><span class="ab gi">GI</span>Global innovation management</span></div></div>
+        <div class="board-stage"><div class="sn">Evidence</div><div><span class="revchip ok"><span class="ab pr">PR</span>Production</span><span class="revchip ok"><span class="ab qa">QA</span>Quality</span><span class="revchip"><span class="ab ip">IP</span>IP team · early check</span></div></div>
+        <div class="board-stage"><div class="sn">Select</div><div><span class="revchip ok"><span class="ab gi">PM</span>Innovation programme manager</span><span class="revchip ok"><span class="ab gi">GI</span>Global innovation management</span><span class="revchip ok"><span class="ab pr">PR</span>Production</span></div></div>
         <div style="font-size:12.5px;color:var(--muted);margin-top:8px">Reviewers are suggested per topic from who owns the process step.</div>
       </div>
       <div class="card"><h3>Connected sources</h3><div class="cs">Where Ankar looks for evidence and past attempts.</div>
-        <div class="conn"><div class="lg" style="background:#e0f2fe;color:#0369a1">TC</div><div><div class="n">Teamcenter</div><div class="s">Final designs and specifications · 4 plants</div></div><span class="pill green">Connected</span></div>
-        <div class="conn"><div class="lg" style="background:#dbeafe;color:#1d4ed8">SP</div><div><div class="n">SharePoint</div><div class="s">Trial reports, meeting notes, lessons learned</div></div><span class="pill green">Connected</span></div>
-        <div class="conn"><div class="lg" style="background:#fef3c7;color:#b45309">SF</div><div><div class="n">Shop-floor needs board</div><div class="s">Needs raised by operators and line leads</div></div><span class="pill green">Connected</span></div>
-        <div class="conn"><div class="lg" style="background:#ede9fe;color:#6d28d9">PT</div><div><div class="n">Global patent databases</div><div class="s">Filings, status and lapses, updated weekly</div></div><span class="pill green">Connected</span></div>
-        <div class="conn"><div class="lg" style="background:#dcfce7;color:#15803d">SL</div><div><div class="n">Scientific literature</div><div class="s">Journals, conference papers, project reports</div></div><span class="pill green">Connected</span></div>
+        <div class="conn"><div class="lg" style="background:#e0f2fe;color:#0369a1">TC</div><div><div class="n">Teamcenter</div><div class="s">Final designs and specifications · 4 plants</div></div><span class="pill outline">Pilot scope</span></div>
+        <div class="conn"><div class="lg" style="background:#dbeafe;color:#1d4ed8">ME</div><div><div class="n">MES</div><div class="s">Cycle times and consumption per blade</div></div><span class="pill outline">Pilot scope</span></div>
+        <div class="conn"><div class="lg" style="background:#fef3c7;color:#b45309">SF</div><div><div class="n">Shop-floor needs board</div><div class="s">Needs raised by operators and line leads</div></div><span class="pill outline">Pilot scope</span></div>
+        <div class="conn"><div class="lg" style="background:#ede9fe;color:#6d28d9">PT</div><div><div class="n">Global patent databases</div><div class="s">Filings, status and lapses, updated weekly</div></div><span class="pill green">In Ankar today</span></div>
+        <div class="conn"><div class="lg" style="background:#dcfce7;color:#15803d">SL</div><div><div class="n">Scientific literature</div><div class="s">Journals, conference papers, project reports</div></div><span class="pill green">In Ankar today</span></div>
       </div>
       <div class="card"><h3>Plants sharing decision memory</h3><div class="cs">Decisions from every plant inform the next selection anywhere.</div>
         ${[['Plant Aalborg','Blades',17],['Plant Hull','Blades',9],['Plant Le Havre','Blades',6],['Global innovation management','Programme',6]].map(p=>`<div class="conn"><div class="lg" style="background:#f1f5f9;color:#334155">${ic('factory','sm')}</div><div><div class="n">${p[0]}</div><div class="s">${p[1]}</div></div><span class="pill grey">${p[2]} records</span></div>`).join('')}
@@ -874,56 +1143,85 @@ function viewFramework(){
 }
 
 /* ==================== Overlays ==================== */
+function findItem(mode, id){ return (mode==='routes' ? ROUTES : PROJECTS).find(x=>x.id===id); }
 function overlayHTML(){
   const o = S.overlay; if (!o) return '';
-  if (o.type==='cell'){
-    const d = DIRS[o.k], c = CRITERIA.find(x=>x.id===o.c), v = RATINGS[o.k][o.c];
+  const close = `<button class="icon-btn" data-act="close">${ic('x')}</button>`;
+  if (o.type==='metric'){
+    const it = findItem(o.mode, o.id), c = CRITMAP[o.c], [m, lo, hi] = it.m[o.c], est = (it.est||[]).includes(o.c);
     return `<div class="scrim" data-act="close"></div><div class="drawer">
-      <div class="panel-h"><h2>${d.name} · ${c.name}</h2><div class="right"><button class="icon-btn" data-act="close">${ic('x')}</button></div></div>
-      <div class="panel-b"><div style="margin-bottom:12px">${pillFor(v)}</div><p style="margin:0 0 16px">${WHY[o.k][o.c]}</p>
-        <div class="why"><h4>Sources behind this rating</h4></div>${d.sources.slice(0,3).map(s=>`<div class="src"><span class="tag ${s.type}">${s.type==='internal'?'Yours':s.type}</span><div><div class="st">${s.t}</div><div class="sm">${s.o} · ${s.y}</div></div><span class="ext">${ic('ext','sm')}</span></div>`).join('')}
-        <div style="margin-top:18px;font-size:13px;color:var(--muted)">Disagree? Override the rating and your reason is kept with the decision.</div>
-        <div style="display:flex;gap:6px;margin-top:8px">${['High','Medium','Low'].map(x=>`<button class="pillbtn ${x===v?'on':''}" style="padding:5px 14px;font-size:13px" data-act="soon">${x}</button>`).join('')}</div>
+      <div class="panel-h"><h2>${it.name} · ${c.name}</h2><div class="right">${close}</div></div>
+      <div class="panel-b">
+        <div style="display:flex;align-items:baseline;gap:10px"><span class="big-v">${c.fmt(m)}</span><span class="tag ${est?'estimate':'measured'}">${est?'Estimate':'Measured'}</span></div>
+        <div style="color:var(--muted);font-size:13.5px;margin:2px 0 14px">${c.unit}${c.rf&&lo!==hi?` · range ${c.rf(lo,hi)}`:''}</div>
+        <div class="why"><h4>Source</h4></div><p style="margin:0 0 14px;font-size:14px">${it.src[o.c]}</p>
+        <div class="why"><h4>How it is scored</h4></div><p style="margin:0 0 6px;font-size:14px">${Math.round(nval(o.c,m))} / 100 on the board's scale: ${c.scale}. Weight ${S.weights[o.c]}%.</p>
+        ${c.rf&&lo!==hi?`<div class="conf-note">${ic('layers','xs')}<span>The robustness test draws this figure anywhere between ${c.rf(lo,hi)} in its 1,000 scenarios, so the ranking does not rest on one estimate.</span></div>`:''}
+        ${o.mode==='projects'&&o.id==='te'?`<button class="secondary" style="margin-top:16px" data-act="routes">${ic('chart','sm')}See how the routes compare</button>`:''}
       </div></div>`;
   }
-  if (o.type==='sources'){
+  if (o.type==='proj'){
+    const it = findItem(o.mode, o.id), w = S.weights;
     return `<div class="scrim" data-act="close"></div><div class="drawer">
-      <div class="panel-h"><h2>All sources</h2><div class="right"><button class="icon-btn" data-act="close">${ic('x')}</button></div></div>
-      <div class="panel-b">${DIR_KEYS.map(k=>`<div class="why" style="margin-top:8px"><h4>${DIRS[k].name} · <span class="pill ${DIRS[k].tone}" style="font-size:11px;padding:1px 8px">${DIRS[k].signal}</span></h4></div>${DIRS[k].sources.map(s=>`<div class="src"><span class="tag ${s.type}">${s.type==='internal'?'Yours':s.type}</span><div><div class="st">${s.t}</div><div class="sm">${s.o} · ${s.y}</div></div><span class="ext">${ic('ext','sm')}</span></div>`).join('')}`).join('')}</div></div>`;
+      <div class="panel-h"><h2>${it.name}</h2><div class="right">${close}</div></div>
+      <div class="panel-b">
+        <div style="color:var(--muted);font-size:13.5px;margin-bottom:6px">${o.mode==='projects'?`${it.plant} · best route: ${it.route}`:it.sub} · capex €${it.capex.toLocaleString('en')}k</div>
+        ${it.merged&&it.merged.length>1?`<div class="mg" style="margin-bottom:10px">${ic('merge','xs')}Merged from ${it.merged.join(' and ')}</div>`:''}
+        <div style="display:flex;gap:10px;margin:8px 0 6px"><div class="stat" style="flex:1"><div class="v">${Math.round(scoreOf(it,w))}</div><div class="l">Score / 100</div></div><div class="stat" style="flex:1"><div class="v">${it.m.evidence[0]}%</div><div class="l">Figures measured</div></div></div>
+        ${CRIT.map(c=>{const [m,lo,hi]=it.m[c.id];return `<div class="mrow" data-act="metric" data-mode="${o.mode}" data-id="${it.id}" data-c="${c.id}"><span class="n">${c.name}</span><span class="v">${c.fmt(m)}${c.rf&&lo!==hi?` <span style="color:var(--faint);font-weight:500">(${c.rf(lo,hi)})</span>`:''}</span><span class="s">${it.src[c.id]}</span></div>`}).join('')}
+        ${o.mode==='projects'&&it.id==='te'?`<div style="display:flex;gap:8px;margin-top:16px"><button class="primary" data-act="nav" data-v="capture">Open the full analysis</button><button class="secondary" data-act="routes">Compare routes</button></div>`:''}
+      </div></div>`;
   }
   if (o.type==='decide'){
-    const r = ranked(), win = o.choice || r[0];
-    const notTxt = DIR_KEYS.filter(k=>k!==win).map(k=>`${DIRS[k].name}: ${NOT_WHY[k]}`).join('\n');
+    const ranked = rankItems(PROJECTS, S.weights), sim = simulate(PROJECTS, S.weights, S.slots);
     return `<div class="scrim" data-act="close"></div><div class="modal">
-      <div class="panel-h"><h2>Record decision</h2><span class="sub">${PROJECT.name} · ${PROJECT.plant}</span><div class="right"><button class="icon-btn" data-act="close">${ic('x')}</button></div></div>
+      <div class="panel-h"><h2>Record selection</h2><span class="sub">Q1 2027 round · ${S.slots} funded slots</span><div class="right">${close}</div></div>
       <div class="panel-b">
-        <div class="field"><label>Decision</label>${DIR_KEYS.map(k=>`<div class="opt ${k===win?'on':''}" data-act="choose" data-k="${k}"><input type="radio" ${k===win?'checked':''}><div><b>Pilot the ${DIRS[k].name.toLowerCase()}</b><div style="font-size:12.5px;color:var(--muted)">Score ${score(k)} / 100${k===r[0]?' · suggested':''}</div></div></div>`).join('')}</div>
-        <div class="field"><label>Why</label><textarea class="input" id="dWhy" style="min-height:60px">${k2why(win)}</textarea></div>
-        <div class="field"><label>Not chosen, and why</label><textarea class="input" id="dNot" style="min-height:70px">${notTxt}</textarea></div>
-        <div class="field" style="margin-bottom:4px"><label>Send for review to</label><div class="checks">${REVIEWERS.map(rv=>`<label><input type="checkbox" checked>${rv.short}</label>`).join('')}</div></div>
+        <div class="field"><label>Projects to fund</label>${ranked.map((p,i)=>{const on=o.chosen.includes(p.id);return `<div class="opt ${on?'on':''}" data-act="pick" data-id="${p.id}"><input type="checkbox" ${on?'checked':''}><div style="flex:1"><b>${i+1}. ${p.name}</b> <span class="x">· score ${Math.round(scoreOf(p,S.weights))} · funded in ${pct(sim.res[p.id].p)} of scenarios</span>${on?'':`<div class="why2">Not funded: ${NOTSEL[p.id].why}.</div><div class="tr">${ic('refresh','xs')}${NOTSEL[p.id].trigger}</div>`}</div></div>`}).join('')}
+          ${o.chosen.length!==S.slots?`<div style="font-size:12.5px;color:var(--amber);margin-top:4px">${o.chosen.length} selected for ${S.slots} slots. The record will note the difference.</div>`:''}
+          ${o.chosen.some(id=>ranked.findIndex(p=>p.id===id)>=S.slots)?`<div style="font-size:12.5px;color:var(--amber);margin-top:4px">You are funding a project below the funding line. Add the reason in the debrief; it is kept with the record.</div>`:''}
+        </div>
+        <div class="field" style="margin-bottom:4px"><label>Send to the decision board</label><div class="checks">${BOARD.map(b=>`<label><input type="checkbox" checked>${b.t}</label>`).join('')}</div></div>
       </div>
-      <div class="foot"><span class="note">${ic('link','sm')}Scorecard, weights and sources are attached</span><button class="primary" data-act="save">${ic('book','sm')}Save to decision memory</button></div></div>`;
+      <div class="foot"><span class="note">${ic('link','sm')}Scorecard, ranges, stress test and weights v3 are attached</span><button class="primary" data-act="save">${ic('book','sm')}Save to decision memory</button></div></div>`;
+  }
+  if (o.type==='propose'){
+    const c = CRITMAP[o.c];
+    return `<div class="scrim" data-act="close"></div><div class="modal" style="width:560px">
+      <div class="panel-h"><h2>Propose a weight change</h2><div class="right">${close}</div></div>
+      <div class="panel-b">
+        <div class="field"><label>Criterion</label><div class="select"><select class="input" data-act="pcrit">${CRIT.map(x=>`<option value="${x.id}" ${x.id===o.c?'selected':''}>${x.name} · now ${S.weights[x.id]}%</option>`).join('')}</select>${ic('chevdown')}</div></div>
+        <div class="field"><label>New weight</label><input class="input" type="number" min="0" max="60" value="${o.v}" data-act="pval" style="width:140px"></div>
+        <div class="field"><label>Reason<span class="req">*</span></label><textarea class="input" id="preason" style="min-height:64px" placeholder="Why should the board weigh this differently? This is logged with the change.">${esc(o.reason||'')}</textarea></div>
+        <div class="preview" id="pvw">${previewText(o)}</div>
+      </div>
+      <div class="foot"><span class="note">${ic('lock','sm')}The official ranking stays on v3 until the board approves</span><button class="primary" data-act="psubmit">Send to Selection board</button></div></div>`;
   }
   if (o.type==='settings'){
     return `<div class="scrim" data-act="close"></div><div class="modal" style="width:420px">
-      <div class="panel-h"><h2>Demo settings</h2><div class="right"><button class="icon-btn" data-act="close">${ic('x')}</button></div></div>
-      <div class="panel-b"><p style="margin-top:0;color:var(--muted)">Reset the walkthrough to the start: clears the chat, scores and the new decision record.</p></div>
+      <div class="panel-h"><h2>Demo settings</h2><div class="right">${close}</div></div>
+      <div class="panel-b"><p style="margin-top:0;color:var(--muted)">Reset the walkthrough to the start: clears the chat, the recorded selection and debrief, and weight proposals.</p></div>
       <div class="foot"><span></span><button class="primary" data-act="reset">Reset demo</button></div></div>`;
   }
   return '';
 }
-const NOT_WHY = {robotic:'highest investment; held back as the next step', assisted:'gone quiet externally, and our own Hull trial (2022) was stopped', process:'others tried it and dropped it; rework on full-length blades'};
-function k2why(k){ return `${DIRS[k].name} scored ${score(k)} / 100, ${topReasons(k)}. ${DIRS[k].reasoning[0]}.`; }
+function previewText(o){
+  const nw = {...S.weights, [o.c]: +o.v || 0};
+  const cur = rankItems(PROJECTS, S.weights).slice(0,S.slots), nxt = rankItems(PROJECTS, nw).slice(0,S.slots);
+  const out = cur.filter(x=>!nxt.includes(x)), inn = nxt.filter(x=>!cur.includes(x));
+  const what = out.length ? `<b>${list(inn.map(x=>x.name))}</b> would replace <b>${list(out.map(x=>x.name))}</b> in the funded set.` : `The funded set would not change (${list(nxt.map(x=>x.name))}).`;
+  return `${ic('layers','xs')} <b>Impact preview.</b> ${CRITMAP[o.c].name} ${S.weights[o.c]}% → ${+o.v||0}%. ${what}`;
+}
 
 /* ==================== Render ==================== */
 function render(){
   renderSidebar();
   const v = S.view;
-  const html = v==='pipeline'?viewPipeline():v==='capture'?viewCapture():v==='explore'?viewExplore():v==='compare'?viewCompare():v==='remember'?viewRemember():viewFramework();
-  $('#main').innerHTML = html;
+  $('#main').innerHTML = v==='pipeline'?viewPipeline():v==='capture'?viewCapture():v==='explore'?viewExplore():v==='compare'?viewCompare():v==='remember'?viewRemember():viewFramework();
   $('#overlay').innerHTML = overlayHTML();
   const chat = $('#chat'); if (chat) chat.scrollTop = chat.scrollHeight;
   const mem = $('#mem'); if (mem && S.memChat.length) mem.scrollTop = mem.scrollHeight;
+  const dbc = $('.debrief'); if (dbc && S.db.mode) dbc.scrollIntoView({block:'end'});
   const p = $('#prompt'); if (p) p.addEventListener('input', () => $('#sendbtn').classList.toggle('on', !!p.value.trim()));
   bindEnter('#prompt', () => sendPrompt());
   bindEnter('#memprompt', () => memSend());
@@ -932,15 +1230,14 @@ function render(){
 function bindEnter(sel, fn){ const el = $(sel); if (el) el.addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey){ e.preventDefault(); fn(); } }); }
 
 /* ==================== Capture flow ==================== */
-async function typeInto(msg, idx, full, speed=12){
-  msg.typing = true; msg.text = '';
-  render();
+async function typeInto(msg, idx, full, scrollSel='#chat'){
+  msg.typing = true; msg.text = ''; render();
   const words = full.split(' ');
   for (let i=0;i<words.length;i++){
     msg.text = words.slice(0,i+1).join(' ');
     const el = document.getElementById('typed-'+idx);
-    if (el) { el.textContent = msg.text; const c=$('#chat')||$('#mem'); if(c) c.scrollTop=c.scrollHeight; }
-    await sleep(speed + Math.random()*25);
+    if (el){ el.textContent = msg.text; const c = $(scrollSel); if (c) c.scrollTop = c.scrollHeight; }
+    await sleep(12 + Math.random()*25);
   }
   msg.typing = false; render();
 }
@@ -961,68 +1258,56 @@ async function runCad(){
   c.phase = 'done'; S.reached = Math.max(S.reached,1); S.ctxCollapsed = true; S.busy = false; render();
 }
 const CANNED = [
-  {k:['summar','document','upload'], a:'Your project holds 4 items. The shop-floor need (A-214) reports the trailing edge bond line is sanded by hand after demoulding, with rework on roughly one in five blades. The Q3 cycle times show finishing is the longest manual step after demoulding. The Teamcenter spec sets the edge profile tolerance, but does not say how earlier routes were chosen.', cites:[]},
+  {k:['route','feasib','automate our','blade manufacturing','which project','next project','prioriti'], a:'Across the 5 candidates in the Q1 2027 round, trailing edge finishing is the strongest automation route: 2.1 h saved per blade, TRL 7, and it ranks first under all 6 lenses. Root-end drilling dust and ply layup verification follow. The full ranking, with ranges and sources for every figure, is in Compare.', cites:[], go:'compare'},
+  {k:['summar','document','upload'], a:'Your project holds 4 items. The shop-floor need (A-214) reports the trailing edge bond line is sanded by hand after demoulding, with rework on about one in five blades. The Q3 cycle times show manual finishing takes 3.4 h per blade, the longest manual step after demoulding. The Teamcenter spec sets the edge profile tolerance, but does not say how earlier routes were chosen.', cites:[]},
   {k:['before','tried','past','previous'], a:'Yes, in part. Plant Hull trialled assisted sanding on the trailing edge in 2022 and stopped after 10 weeks: ergonomics improved, but cycle time did not change. Global innovation management also looked at in-mould trailing edge forming in 2020 and did not pursue it.', cites:[['d-hu-22','Hull · Assisted sanding trial, 2022'],['d-gl-20','Global · In-mould forming, 2020']]},
-  {k:['cost','budget','invest','roi'], a:'Published cases put a robotic finishing cell at the highest upfront cost of the three, paid back mainly through less rework and steadier cycle times. Assisted tools are cheapest, but your own Hull trial showed little change in cycle time. I’d score cost as a criterion in Compare so it is weighed next to the evidence.', cites:[]},
+  {k:['cost','budget','invest','roi','payback'], a:'The robotic cell has the highest capex of the three routes (€1.2–1.6M from two integrator quotes), with a payback of 16–30 months from cycle time and rework savings. Assisted tools are cheap, but our own Hull trial showed no change in cycle time. Payback is scored on the board’s scale in Compare.', cites:[]},
 ];
 async function sendPrompt(q){
   const el = $('#prompt'); const text = (q || (el && el.value) || '').trim(); if (!text || S.busy) return;
-  S.busy = true; const c = S.capture; c.phase = c.phase==='empty' ? 'chat' : c.phase;
+  S.busy = true; const c = S.capture; if (c.phase==='empty') c.phase = 'chat';
   c.msgs.push({role:'user', text});
   const hit = CANNED.find(x => x.k.some(k => text.toLowerCase().includes(k)));
   const ans = hit ? hit.a : 'Based on the files in this project and what others have published on trailing edge finishing, the strongest signal is behind robotic finishing cells, with assisted tools gone quiet and in-mould forming abandoned. Attach the drawing to see all three directions and who to involve.';
-  const a = {role:'assistant', cites: hit ? hit.cites : null};
+  const a = {role:'assistant', cites: hit && hit.cites.length ? hit.cites : null, go: hit && hit.go};
   c.msgs.push(a);
   await sleep(450);
   await typeInto(a, c.msgs.length-1, ans);
   S.busy = false; render();
 }
 
-/* ==================== Memory chat ==================== */
-const MEM_QS = [
-  {q:'Have we looked at automating this step before?', a:'Yes. Aalborg compared three options and piloted a robotic cell. A new process was ruled out because others had dropped it. Plant Hull had also trialled assisted sanding in 2022 and stopped, because cycle time did not change. Full records linked.', cites:[['d-aa-te','Aalborg · Trailing edge finishing'],['d-hu-22','Hull · Assisted sanding trial']]},
-  {q:'Why did Hull stop the assisted sanding trial?', a:'Ergonomics improved, but cycle time did not change. The process engineer who led it noted the bottleneck was the consistency of the bond line, not operator effort, so rework stayed the same. That reasoning fed into Aalborg’s later choice of a robotic cell.', cites:[['d-hu-22','Hull · Assisted sanding trial']]},
-  {q:'What have we decided about trailing edges across plants?', a:'Three decisions across plants: in-mould forming was not pursued in 2020 (global), assisted sanding was stopped at Hull in 2022, and Aalborg chose to pilot a robotic cell. Together they point the same way: take human variation out of the bond line finish.', cites:[['d-gl-20','Global · In-mould forming'],['d-hu-22','Hull · Assisted sanding'],['d-aa-te','Aalborg · Robotic cell']]},
-];
-async function memAsk(q){
-  if (S.busy) return; S.busy = true;
-  ensureTeRecord(true);
-  S.memChat.push({role:'user', text:q});
-  const hit = MEM_QS.find(x=>x.q===q) || (/hull|stop/i.test(q)?MEM_QS[1]:/plant|across/i.test(q)?MEM_QS[2]:MEM_QS[0]);
-  const a = {role:'assistant', cites:hit.cites}; S.memChat.push(a);
-  render(); await sleep(500);
-  a.typing = true; a.text=''; render();
-  const words = hit.a.split(' '); const idx = 'm'+(S.memChat.length-1);
-  for (let i=0;i<words.length;i++){ a.text = words.slice(0,i+1).join(' '); const el=document.getElementById('typed-'+idx); if(el){el.textContent=a.text; const m=$('#mem'); if(m) m.scrollTop=m.scrollHeight;} await sleep(14+Math.random()*25); }
-  a.typing=false; S.busy=false; render();
-}
-function memSend(){ const el=$('#memprompt'); if(el && el.value.trim()) memAsk(el.value.trim()); }
-
 /* ==================== Decisions ==================== */
-function buildTeRecord(k, why, not, approved){
-  const w = normW();
-  return {id:'d-aa-te', date:'Dec 2026', plant:'Plant Aalborg', topic:PROJECT.name, decision:`Pilot the ${DIRS[k].name.toLowerCase()}`,
-    why: why || k2why(k), notChosen: (not || DIR_KEYS.filter(x=>x!==k).map(x=>`${DIRS[x].name}: ${NOT_WHY[x]}`).join('\n')).replace(/\n/g,'<br>'),
-    status: approved?'Approved':'In review', reviewers:['PR','QA','IP'], pending: approved?[]:['PR','QA','IP'],
-    scores: DIR_KEYS.map(x=>({n:DIRS[x].name, v:score(x), w:x===k})), weightsTxt: CRITERIA.map(c=>w[c.id]+'%').join(' / '), notes:[]};
+function buildSelection(chosen, approved){
+  const ranked = rankItems(PROJECTS, S.weights), sim = simulate(PROJECTS, S.weights, S.slots);
+  const mk = p => ({id:p.id, name:p.name, score:Math.round(scoreOf(p,S.weights)), p:pct(sim.res[p.id].p), rank:ranked.indexOf(p)+1});
+  const selected = ranked.filter(p=>chosen.includes(p.id)).map(mk);
+  const notSel = ranked.filter(p=>!chosen.includes(p.id)).map(p=>({...mk(p), why:NOTSEL[p.id].why, trigger:NOTSEL[p.id].trigger}));
+  const rec = {id:'d-sel-27', type:'selection', date:'17 Dec 2026', plant:'Plant Aalborg', topic:'Q1 2027 selection round', slots:S.slots,
+    decision:'Funded: ' + list(selected.map(x=>x.name)), selected, notSel,
+    why:`Top ${S.slots} on the board's 7 criteria. The funded set holds in ${pct(sim.joint)} of 1,000 scenarios and under ${lensAgreement(PROJECTS,S.slots)} of 6 lenses.`,
+    status: approved ? 'Approved' : 'In review', reviewers:['PM','GI','PR'], pending: approved ? [] : ['PM','GI','PR'], debrief:null, notes:[]};
+  return rec;
 }
-function ensureTeRecord(silent){
-  if (!S.decisions.find(d=>d.id==='d-aa-te')){ S.decisions.unshift(buildTeRecord(ranked()[0], null, null, true)); S.reached = Math.max(S.reached,4); }
+function ensureSelRecord(){
+  if (selRec()) return selRec();
+  const top = rankItems(PROJECTS, S.weights).slice(0, S.slots).map(p=>p.id);
+  const rec = buildSelection(top, true);
+  rec.debrief = draftAnswers(rec); rec.debriefSrc = 'from board minutes, confirmed by Gustavo Costa';
+  S.decisions.unshift(rec);
+  return rec;
 }
-async function saveDecision(){
-  const k = S.overlay.choice || ranked()[0];
-  const why = $('#dWhy')?.value, not = $('#dNot')?.value;
-  S.decisions = S.decisions.filter(d=>d.id!=='d-aa-te');
-  const rec = buildTeRecord(k, esc(why), esc(not), false);
-  S.decisions.unshift(rec); S.sel = rec.id; S.reached = 4; S.memChat = [];
+async function saveSelection(){
+  const rec = buildSelection(S.overlay.chosen, false);
+  S.decisions = S.decisions.filter(d=>d.id!=='d-sel-27');
+  S.decisions.unshift(rec); S.sel = rec.id; S.memChat = []; S.db = {mode:null, phase:'idle', ans:['','','',''], src:null};
   S.overlay = null; S.view = 'remember'; render();
-  toast('Saved to decision memory. Review requests sent.');
-  for (const r of ['PR','QA','IP']){
-    await sleep(1400);
+  toast('Selection saved to decision memory and sent to the board');
+  for (const r of ['PM','GI','PR']){
+    await sleep(1600);
     rec.pending = rec.pending.filter(x=>x!==r); S.notes++;
     if (!rec.pending.length) rec.status = 'Approved';
-    render();
-    toast(`${({PR:'Production',QA:'Quality',IP:'IP team'})[r]} approved the decision`);
+    if (S.view==='remember' || S.view==='pipeline') render(); else renderSidebar();
+    toast(`${REVMAP[r][1]} approved the selection`);
   }
 }
 function addNote(){
@@ -1030,36 +1315,107 @@ function addNote(){
   const d = S.decisions.find(x=>x.id===S.sel); d.notes = d.notes||[]; d.notes.push(el.value.trim()); render(); toast('Reasoning note saved to the record');
 }
 
+/* ==================== Debrief ==================== */
+async function dbMode(m){
+  const rec = selRec(); if (!rec || S.busy) return;
+  S.db.mode = m;
+  if (m==='type'){ S.db.phase='ready'; S.db.ans=['','','','']; S.db.src='typed by Gustavo Costa'; render(); return; }
+  S.busy = true; S.db.phase = 'working'; render();
+  if (m==='notes'){
+    await sleep(1800);
+    S.db.ans = draftAnswers(rec); S.db.src = 'from board minutes, confirmed by Gustavo Costa';
+  } else {
+    for (let s=1; s<=4; s++){ await sleep(1000); const t=$('#rtime'); if (t) t.textContent = '0:' + String(s*10+2).padStart(2,'0'); }
+    S.db.phase = 'transcribing'; render(); await sleep(1300);
+    S.db.ans = draftAnswers(rec); S.db.src = 'from a voice note by Gustavo Costa';
+  }
+  S.db.phase = 'ready'; S.busy = false; render();
+}
+function dbSave(){
+  const rec = selRec(); if (!rec) return;
+  const ans = DQ.map((_,i) => ($('#db'+i)||{}).value || '');
+  if (ans.filter(a=>a.trim()).length < 2){ toast('Answer at least two questions so the reasoning is useful later','alert'); return; }
+  rec.debrief = ans; rec.debriefSrc = S.db.src || 'typed by Gustavo Costa';
+  render(); toast('Reasoning saved. It now answers future questions about this round.');
+}
+
+/* ==================== Memory chat ==================== */
+const MEM_QS = [
+  {q:'Have we looked at automating trailing edge finishing before?', fn:()=>{
+    const r = selRec(), te = r.selected.find(x=>x.id==='te') || r.notSel.find(x=>x.id==='te'), funded = r.selected.some(x=>x.id==='te');
+    return {a: funded
+      ? `Yes. In the Q1 2027 round Aalborg funded trailing edge finishing via a robotic cell (score ${te.score}, funded in ${te.p} of scenarios). Assisted tools were ruled out because Plant Hull's 2022 trial did not change cycle time, and in-mould forming had been dropped across the industry. Full records linked.`
+      : `Yes. It was a candidate in the Q1 2027 round but was not funded: ${te.why}. The revisit trigger is: ${te.trigger}. Plant Hull also trialled assisted sanding in 2022 and stopped.`,
+      cites:[['d-sel-27','Q1 2027 selection round'],['d-hu-22','Hull · Assisted sanding trial']]}; }},
+  {q:'Why didn’t we fund mould release agent reduction?', fn:()=>{
+    const r = selRec(), mr = r.notSel.find(x=>x.id==='mr');
+    if (!mr) return {a:'It was funded in the Q1 2027 round, below the funding line, by board decision. The reason is in the debrief on the record.', cites:[['d-sel-27','Q1 2027 selection round']]};
+    return {a:`In the Q1 2027 round it ranked ${mr.rank} of 5 (score ${mr.score}) and was funded in ${mr.p} of scenarios. The board's reason: ${mr.why}. They set a trigger to ${mr.trigger.charAt(0).toLowerCase()+mr.trigger.slice(1)}. Is that data available now? If so, it can be re-scored.`, cites:[['d-sel-27','Q1 2027 selection round']]}; }},
+  {q:'What would make us change the Q1 2027 selection?', fn:()=>{
+    const r = selRec();
+    const t = r.debrief ? r.debrief[2] : r.notSel.map(n=>n.trigger+'.').join(' ');
+    return {a:`The board recorded these conditions: ${t}`, cites:[['d-sel-27','Q1 2027 selection round · reasoning']]}; }},
+];
+async function memAsk(q){
+  if (S.busy) return; S.busy = true;
+  ensureSelRecord();
+  S.memChat.push({role:'user', text:q});
+  const hit = MEM_QS.find(x=>x.q===q) || (/mould|release/i.test(q)?MEM_QS[1]:/change|trigger|revisit/i.test(q)?MEM_QS[2]:MEM_QS[0]);
+  const ans = hit.fn();
+  const a = {role:'assistant', cites:ans.cites}; S.memChat.push(a);
+  render(); await sleep(500);
+  await typeInto(a, 'm'+(S.memChat.length-1), ans.a, '#mem');
+  S.busy = false; render();
+}
+function memSend(){ const el=$('#memprompt'); if (el && el.value.trim()) memAsk(el.value.trim()); }
+
 /* ==================== Events ==================== */
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act;
   switch(a){
-    case 'nav': if (el.dataset.v==='explore') S.reached=Math.max(S.reached, S.reached>=1?2:S.reached);
-                if (el.dataset.v==='compare' && S.reached>=2) S.reached=Math.max(S.reached,3);
-                go(el.dataset.v); break;
-    case 'row': if (el.dataset.id==='te') go(S.reached>=4?'remember':'capture'); else toast('This demo walks through Trailing edge finishing', 'alert'); break;
+    case 'nav':
+      if (el.dataset.v==='explore' && S.reached>=1) S.reached = Math.max(S.reached,2);
+      if (el.dataset.v==='compare') S.cmpTab = 'projects';
+      go(el.dataset.v); break;
+    case 'routes': S.cmpTab='routes'; if (S.reached>=1) S.reached=Math.max(S.reached,2); go('compare'); break;
+    case 'tab': S.cmpTab = el.dataset.t; render(); break;
+    case 'slots': S.slots = +el.dataset.n; render(); break;
+    case 'row': {
+      const id = el.dataset.id;
+      if (id==='te') go('capture');
+      else if (id==='vac') { S.sel='d-hu-26'; go('remember'); }
+      else { S.view='compare'; S.cmpTab='projects'; S.overlay={type:'proj', mode:'projects', id}; render(); }
+      break; }
     case 'soon': toast('Available in the full Ankar platform', 'sparkles'); break;
-    case 'notif': if (S.notes){ toast(`${S.notes} approvals on Trailing edge finishing`); S.notes=0; renderSidebar(); } else toast('No new notifications','bell'); break;
+    case 'remind': toast('Reminder sent to the Process engineer at Plant Hull', 'bell'); break;
+    case 'notif': if (S.notes){ toast(`${S.notes} approvals on the Q1 2027 selection round`); S.notes=0; renderSidebar(); } else toast('No new notifications','bell'); break;
     case 'settings': S.overlay={type:'settings'}; render(); break;
     case 'reset': S = fresh(); render(); toast('Demo reset'); break;
     case 'ctx': S.ctxCollapsed=!S.ctxCollapsed; render(); break;
-    case 'cad': if (S.capture.phase==='empty' || !S.capture.msgs.some(m=>m.kind==='cad')) runCad(); break;
+    case 'cad': if (!S.capture.msgs.some(m=>m.kind==='cad')) runCad(); break;
     case 'ask': sendPrompt(el.dataset.q); break;
     case 'send': sendPrompt(); break;
     case 'request': S.capture.requested=true; render(); toast('Review requests sent to Production, Quality and IP team'); break;
     case 'filter': S.explore.filter=el.dataset.f; render(); break;
-    case 'toggle': S.explore.open = S.explore.open===el.dataset.k ? null : el.dataset.k; S.reached=Math.max(S.reached, S.reached>=1?2:0); render(); break;
-    case 'cell': S.overlay={type:'cell', k:el.dataset.k, c:el.dataset.c}; render(); break;
-    case 'sources': S.overlay={type:'sources'}; render(); break;
-    case 'weights': S.showWeights=!S.showWeights; render(); break;
-    case 'preset': S.weights={...PRESETS[el.dataset.p]}; render(); break;
-    case 'decide': S.reached=Math.max(S.reached,3); S.overlay={type:'decide', choice:ranked()[0]}; render(); break;
-    case 'choose': S.overlay.choice=el.dataset.k; render(); break;
-    case 'save': saveDecision(); break;
+    case 'toggle': S.explore.open = S.explore.open===el.dataset.k ? null : el.dataset.k; render(); break;
+    case 'metric': S.overlay={type:'metric', mode:el.dataset.mode, id:el.dataset.id, c:el.dataset.c}; render(); break;
+    case 'proj': S.overlay={type:'proj', mode:el.dataset.mode, id:el.dataset.id}; render(); break;
+    case 'hist': S.showHist=!S.showHist; render(); break;
+    case 'propose': S.overlay={type:'propose', c:'hse', v:S.weights.hse, reason:''}; render(); break;
+    case 'psubmit': {
+      const o = S.overlay, reason = ($('#preason')||{}).value || '';
+      if (!reason.trim()){ toast('Add a reason. Every weight change is logged with its reason.','alert'); return; }
+      S.audit.unshift({v:'v4', date:'15 Dec 2026', text:`${CRITMAP[o.c].name} ${S.weights[o.c]}% → ${+o.v}% (proposed)`, reason:reason.trim(), status:'Pending board review'});
+      S.overlay=null; S.showHist=true; render(); toast('Sent to the Selection board. The ranking stays on v3 until they approve.','lock'); break; }
+    case 'decide': S.overlay={type:'decide', chosen:rankItems(PROJECTS,S.weights).slice(0,S.slots).map(p=>p.id)}; render(); break;
+    case 'pick': { const id=el.dataset.id, ch=S.overlay.chosen; S.overlay.chosen = ch.includes(id) ? ch.filter(x=>x!==id) : [...ch,id]; render(); break; }
+    case 'save': if (!S.overlay.chosen.length){ toast('Select at least one project to fund','alert'); return; } saveSelection(); break;
     case 'close': if (e.target===el || el.classList.contains('icon-btn')){ S.overlay=null; render(); } break;
-    case 'openrec': if (el.dataset.id==='d-aa-te') ensureTeRecord(true); S.sel=el.dataset.id; go('remember'); break;
+    case 'openrec': if (el.dataset.id==='d-sel-27') ensureSelRecord(); S.sel=el.dataset.id; go('remember'); break;
     case 'sel': S.sel=el.dataset.id; render(); break;
+    case 'dbmode': dbMode(el.dataset.m); break;
+    case 'dbsave': dbSave(); break;
     case 'memask': memAsk(el.dataset.q); break;
     case 'memsend': memSend(); break;
     case 'addnote': addNote(); break;
@@ -1067,14 +1423,13 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   const el = e.target;
-  if (el.dataset && el.dataset.act==='weight'){
-    S.weights[el.dataset.c] = +el.value;
-    const w = normW();
-    document.querySelectorAll('input[data-act="weight"]').forEach(r => { const pct = r.parentElement.querySelector('.pct'); if (pct) pct.textContent = w[r.dataset.c] + '%'; });
-    const top = $('#cmpTop'); if (top) top.innerHTML = compareTop();
-  }
+  if (el.dataset && el.dataset.act==='pval' && S.overlay){ S.overlay.v = el.value; const pv=$('#pvw'); if (pv) pv.innerHTML = previewText(S.overlay); }
 });
-document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.act==='plant'){ S.plant = e.target.value; render(); } });
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset && el.dataset.act==='plant'){ S.plant = el.value; render(); }
+  if (el.dataset && el.dataset.act==='pcrit' && S.overlay){ S.overlay.reason = ($('#preason')||{}).value||''; S.overlay.c = el.value; S.overlay.v = S.weights[el.value]; render(); }
+});
 document.addEventListener('keydown', e => { if (e.key==='Escape' && S.overlay){ S.overlay=null; render(); } });
 
 render();
