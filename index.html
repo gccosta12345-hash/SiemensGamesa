@@ -944,10 +944,10 @@ async function typeInto(msg, idx, full, speed=12){
   }
   msg.typing = false; render();
 }
-async function runCad(){
+async function runCad(text){
   if (S.busy) return; S.busy = true;
   const c = S.capture; c.phase = 'chat';
-  c.msgs.push({role:'user', kind:'cad', text:'Finishing the marked area is manual. Where do we go next?'});
+  c.msgs.push({role:'user', kind:'cad', text: text || 'Finishing the marked area is manual. Where do we go next?'});
   const a = {role:'assistant', kind:'directions', steps:[
     {t:'Reading blade_trailing_edge_rev_c.step', r:'Marked area: trailing edge bond line, between stations A and B', state:'wait'},
     {t:'Searching Teamcenter and SharePoint across 4 plants', r:'3 related records, including 1 past trial at Plant Hull', state:'wait'},
@@ -967,6 +967,8 @@ const CANNED = [
 ];
 async function sendPrompt(q){
   const el = $('#prompt'); const text = (q || (el && el.value) || '').trim(); if (!text || S.busy) return;
+  // First message typed into the assistant runs the drawing analysis, with the project's drawing attached
+  if (!q && !S.capture.msgs.some(m=>m.kind==='cad')) { runCad(text); return; }
   S.busy = true; const c = S.capture; c.phase = c.phase==='empty' ? 'chat' : c.phase;
   c.msgs.push({role:'user', text});
   const hit = CANNED.find(x => x.k.some(k => text.toLowerCase().includes(k)));
