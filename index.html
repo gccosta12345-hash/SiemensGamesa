@@ -245,7 +245,19 @@ textarea.input{resize:vertical;min-height:84px;font-size:14px;line-height:1.5}
 .ctable th.win,.ctable td.win{background:#f2f6ff}
 .ctable th.win{color:var(--blue)}
 .ctable td.cell{cursor:pointer}
+.ctable td.cell:hover{background:#eef3fe}
 .ctable td.cell:hover .pill{box-shadow:0 0 0 2px var(--blue-100)}
+.ctable td.cell .inf{margin-left:6px;color:#c4c7cf;vertical-align:middle;transition:color .15s}
+.ctable td.cell:hover .inf{color:var(--blue)}
+.ctable td.past{cursor:pointer}
+.ctable td.past:hover{background:#fdf2f2}
+.ctable td.past a{font-size:12.5px;color:#b91c1c;margin-left:4px}
+.dcard .tried{display:inline-flex;align-items:center;gap:5px;margin-top:5px;font-size:12.5px;font-weight:500;color:#b91c1c;cursor:pointer}
+.dcard .tried:hover{text-decoration:underline}
+.ptable tr.focus .t{white-space:nowrap}
+.start{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--blue);color:#fff;font-size:11px;font-weight:600;vertical-align:1px}
+.actions .link{background:none;border:none;color:var(--blue);font-weight:500;font-size:14px;padding:7px 6px;display:inline-flex;align-items:center;gap:4px}
+.actions .link:hover{text-decoration:underline}
 .ctable .w{color:var(--faint);font-size:12px;font-weight:500;margin-left:6px}
 .ctable .crit small{display:block;color:var(--faint);font-size:12px}
 .ctable tr.total td{background:#fafafb;font-weight:600}
@@ -375,6 +387,8 @@ textarea.input{resize:vertical;min-height:84px;font-size:14px;line-height:1.5}
 <script>
 /* ==================== Icons ==================== */
 const P = {
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
   sliders:'<line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/>',
   bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
@@ -644,7 +658,7 @@ function viewPipeline(){
     const evp = ev ? pillFor(ev) : '<span style="color:var(--faint)">Not assessed</span>';
     const upd = r.focus ? 'Today' : r.upd;
     return `<tr class="${r.focus?'focus':''}" data-act="row" data-id="${r.id}">
-      <td><div class="t">${r.t}</div><div class="s">${r.s}</div></td>
+      <td><div class="t">${r.t}${r.focus && teStage()!=='Decided' ? `<span class="start">${S.reached===0?'Start here':'Continue'}</span>`:''}</div><div class="s">${r.s}</div></td>
       <td>${r.by}</td><td>${r.plant}</td>
       <td><span class="stage"><i style="background:${STAGE_COL[stage]}"></i>${stage}</span></td>
       <td>${evp}</td><td style="color:var(--muted)">${upd}</td></tr>`;
@@ -690,7 +704,7 @@ function viewPipeline(){
 }
 
 function ctxPanel(){
-  if (S.ctxCollapsed) return `<section class="panel ctx-rail"><button class="icon-btn" data-act="ctx" title="Show project">${ic('panel')}</button><div class="vt">Configure · ${PROJECT.name}</div></section>`;
+  if (S.ctxCollapsed) return `<section class="panel ctx-rail"><button class="icon-btn" data-act="ctx" title="Show project files">${ic('folder')}</button><div class="vt">Project files</div></section>`;
   return `<section class="panel" style="width:400px;flex-shrink:0">
     <div class="panel-h"><h2>Configure</h2><div class="right"><button class="icon-btn" data-act="soon">${ic('share')}</button><button class="icon-btn" data-act="ctx">${ic('panel')}</button></div></div>
     <div class="panel-b">
@@ -723,7 +737,7 @@ function renderMsg(m, i){
   if (m.kind==='directions' && !m.typing){
     body += `<div class="dirs ${xfx}">${DIR_KEYS.map(k=>{const d=DIRS[k];return `<div class="dir"><div class="t">${d.name}</div><div class="d">${d.short}</div><div class="c">${d.counts.patent} patents · ${d.counts.paper} papers${d.counts.internal?` · ${d.counts.internal} of yours`:''}</div></div>`}).join('')}</div>
       <div class="callout ${xfx}">${ic('history','sm')}<div><b>Found in your own records:</b> Plant Hull trialled assisted sanding on this step in 2022 and stopped it after 10 weeks. <a data-act="openrec" data-id="d-hu-22">See the reasoning</a></div></div>
-      <div class="actions ${xfx}"><button class="pillbtn on" data-act="nav" data-v="explore">Explore directions</button><button class="pillbtn" data-act="nav" data-v="compare">Compare options</button></div>`;
+      <div class="actions ${xfx}"><button class="pillbtn on" data-act="nav" data-v="explore">Explore the routes</button><button class="link" data-act="nav" data-v="compare">or skip to Compare ${ic('arrow','xs')}</button></div>`;
   }
   if (m.cites && !m.typing) body += `<div class="${xfx}" style="margin-top:8px">${m.cites.map(c=>`<span class="cite" data-act="openrec" data-id="${c[0]}">${ic('link','xs')}${c[1]}</span>`).join('')}</div>`;
   return `<div class="msg ${fx}"><div class="bubble" style="max-width:100%;width:100%"><div class="who"><span class="spark-dot">${ic('sparkles','xs')}</span>Ankar assistant</div>${body}</div></div>`;
@@ -747,7 +761,7 @@ function viewCapture(){
         <div class="side-note">Expert to consult</div>
         <div class="rev"><div class="ab ex">PE</div><div><div class="t">Process engineer · Plant Hull</div><div class="d">22 years in blade finishing. Led the 2022 assisted sanding trial.</div><a class="ghost" data-act="openrec" data-id="d-hu-22" style="font-size:13px">Read their reasoning ${ic('arrow','xs')}</a></div></div>
       </div>
-      <div class="foot" style="border-top:none"><button class="primary block" data-act="request" ${c.requested?'disabled':''}>${c.requested?ic('check','sm')+'Reviews requested':'Request reviews'}</button></div>
+      <div class="foot" style="border-top:none"><button class="secondary block" style="width:100%;justify-content:center" data-act="request" ${c.requested?'disabled':''}>${c.requested?ic('check','sm')+'Reviews requested':'Request reviews'}</button></div>
     </section>` : '';
   return `${ctxPanel()}
   <section class="panel assistant">
@@ -774,12 +788,12 @@ function srcRow(k, i, s, full){
 function sourceList(f){
   const intro = f==='internal'
     ? `<div class="intro">${ic('db','sm')}Searched Teamcenter, SharePoint and decision records across 4 plants. One past project touches this step.</div>`
-    : `<div class="intro">${ic('link','sm')}Most relevant ${f==='patent'?'patent families':'publications'} for each direction. Click one to see why it matters.</div>`;
+    : `<div class="intro">${ic('link','sm')}Most relevant ${f==='patent'?'patent families':'publications'} for each route. Click one to see why it matters.</div>`;
   return intro + DIR_KEYS.map(k => {
     const d = DIRS[k], items = d.sources.map((s,i)=>[s,i]).filter(([s])=>s.type===f);
     const total = d.counts[f];
     return `<div class="srcgroup"><div class="gh"><div class="dicon ${d.tone}">${ic(d.icon,'sm')}</div><b>${d.name}</b><span class="pill ${d.tone}" style="font-size:11.5px">${d.signal}</span><span class="cnt">${f==='internal' ? `${total} ${total===1?'project':'projects'}` : `${items.length} most relevant of ${total}`}</span></div>
-      ${items.length ? items.map(([s,i])=>srcRow(k,i,s,true)).join('') : `<div style="color:var(--muted);font-size:13.5px;padding:10px 4px">${f==='internal'?'Never tried in any of your plants.':`No ${SRC_LABEL[f].toLowerCase()} found for this direction.`}</div>`}</div>`;
+      ${items.length ? items.map(([s,i])=>srcRow(k,i,s,true)).join('') : `<div style="color:var(--muted);font-size:13.5px;padding:10px 4px">${f==='internal'?'Never tried in any of your plants.':`No ${SRC_LABEL[f].toLowerCase()} found for this route.`}</div>`}</div>`;
   }).join('');
 }
 function viewExplore(){
@@ -798,26 +812,28 @@ function viewExplore(){
       </div></div>` : '';
     return `<div class="dcard ${open?'open':''}"><div class="top" data-act="toggle" data-k="${k}">
       <div class="dicon ${d.tone}">${ic(d.icon)}</div>
-      <div><div class="t">${d.name}</div><div class="d">${d.desc}</div></div>
+      <div><div class="t">${d.name}</div><div class="d">${d.desc}</div>${RATINGS[k].past==='One'?`<div class="tried" data-act="openrec" data-id="d-hu-22">${ic('history','xs')}Tried at Plant Hull in 2022, stopped</div>`:''}</div>
       <div class="spark">${bars(d.spark,d.tone)}<small>Activity 2016–2025</small></div>
       <div class="sig"><span class="pill lg ${d.tone}">${d.signal}</span></div>
       <span class="chev">${ic('chevdown')}</span></div>${body}</div>`;
   }).join('');
   return `<section class="panel" style="flex:1">
-    <div class="panel-h"><h2>Landscape</h2><span class="sub" style="margin-left:auto">${PROJECT.name} · 3 directions</span></div>
+    <div class="panel-h"><h2>Landscape</h2><span class="sub" style="margin-left:auto">${PROJECT.name} · 3 routes</span></div>
     <div class="panel-b">
       <div class="filters">${chip('all','All sources',tot('patent')+tot('paper')+tot('internal'))}${chip('patent','Patents',tot('patent'))}${chip('paper','Literature',tot('paper'))}${chip('internal','Your projects',tot('internal'))}</div>
       ${f==='all' ? cards : sourceList(f)}
     </div>
-    <div class="foot"><span class="note">${ic('link','sm')}Every signal links to its sources</span><button class="primary" data-act="nav" data-v="compare">Compare options ${ic('arrow','sm')}</button></div>
+    <div class="foot"><span class="note">${ic('link','sm')}Every signal links to its sources</span><button class="primary" data-act="nav" data-v="compare">Compare routes ${ic('arrow','sm')}</button></div>
   </section>`;
 }
 
 function compareTop(){
   const r = ranked(), win = r[0], w = normW();
   const th = DIR_KEYS.map(k=>`<th class="${k===win?'win':''}">${DIRS[k].name}</th>`).join('');
-  const rows = CRITERIA.map(c => `<tr><td class="crit">${c.name}<span class="w">${w[c.id]}%</span><small>${c.hint}</small></td>${DIR_KEYS.map(k=>`<td class="cell ${k===win?'win':''}" data-act="cell" data-k="${k}" data-c="${c.id}">${pillFor(RATINGS[k][c.id])}</td>`).join('')}</tr>`).join('');
-  const past = `<tr><td class="crit">Our own past attempts<small>Informational, links to decision memory</small></td>${DIR_KEYS.map(k=>`<td class="${k===win?'win':''}" ${RATINGS[k].past==='One'?'data-act="openrec" data-id="d-hu-22" style="cursor:pointer"':''}><span class="pill outline">${RATINGS[k].past}</span>${RATINGS[k].past==='One'?' <span style="font-size:12px;color:var(--muted)">Hull 2022, stopped</span>':''}</td>`).join('')}</tr>`;
+  const rows = CRITERIA.map(c => `<tr><td class="crit">${c.name}<span class="w">${w[c.id]}%</span><small>${c.hint}</small></td>${DIR_KEYS.map(k=>`<td class="cell ${k===win?'win':''}" data-act="cell" data-k="${k}" data-c="${c.id}" title="Why this rating?">${pillFor(RATINGS[k][c.id])}${ic('info','xs inf')}</td>`).join('')}</tr>`).join('');
+  const past = `<tr><td class="crit">Our own past attempts<small>From your decision memory</small></td>${DIR_KEYS.map(k=>RATINGS[k].past==='One'
+    ? `<td class="past ${k===win?'win':''}" data-act="openrec" data-id="d-hu-22"><span class="pill red">Tried, failed</span><a>Hull 2022 ${ic('arrow','xs')}</a></td>`
+    : `<td class="${k===win?'win':''}"><span style="font-size:13px;color:var(--muted)">Never tried</span></td>`).join('')}</tr>`;
   const total = `<tr class="total"><td>Weighted score</td>${DIR_KEYS.map(k=>`<td class="${k===win?'win':''}"><span class="score">${score(k)}</span><span style="color:var(--faint);font-weight:500"> / 100</span><div class="bar"><i style="width:${score(k)}%"></i></div></td>`).join('')}</tr>`;
   return `<table class="ctable"><thead><tr><th>Criteria</th>${th}</tr></thead><tbody>${rows}${past}${total}</tbody></table>
       <div class="suggestion">${ic('checkcircle')}<div><b>Suggested:</b> ${DIRS[win].name}, ${topReasons(win)}<div style="font-size:12.5px;color:var(--muted)">${score(win)-score(r[1])} points ahead of ${DIRS[r[1]].name}. Click any rating to see why.</div></div>
@@ -829,7 +845,7 @@ function viewCompare(){
     ${CRITERIA.map(c=>`<div class="wrow"><span>${c.name}</span><input type="range" min="0" max="100" value="${S.weights[c.id]}" data-act="weight" data-c="${c.id}"><span class="pct">${w[c.id]}%</span></div>`).join('')}
     <div class="presets"><span style="font-size:12.5px;color:var(--muted);padding:3px 4px">Presets:</span>${Object.keys(PRESETS).map(p=>`<button data-act="preset" data-p="${p}">${p}</button>`).join('')}</div></div>` : '';
   return `<section class="panel" style="flex:1">
-    <div class="panel-h"><h2>Compare candidates</h2><span class="sub" style="margin-left:auto">Criteria and weights set by your team</span></div>
+    <div class="panel-h"><h2>Compare routes</h2><span class="sub" style="margin-left:auto">Criteria and weights set by your team</span></div>
     <div class="panel-b" id="cmp">
       <div id="cmpTop">${compareTop()}</div>
       ${weights}
@@ -892,9 +908,9 @@ function viewRemember(){
 function viewFramework(){
   const w = normW();
   return `<section class="panel" style="flex:1">
-    <div class="panel-h"><h2>Configure selection</h2><span class="sub">How candidates are scored, who decides, and where knowledge comes from</span></div>
+    <div class="panel-h"><h2>Configure selection</h2><span class="sub">How routes are scored, who decides, and where knowledge comes from</span></div>
     <div class="panel-b"><div class="grid2">
-      <div class="card"><h3>Selection criteria</h3><div class="cs">Your framework, applied the same way to every candidate in every plant.</div>
+      <div class="card"><h3>Selection criteria</h3><div class="cs">Your framework, applied the same way to every route in every plant.</div>
         ${CRITERIA.map(c=>`<div class="wrow" style="grid-template-columns:1fr 160px 44px"><span><b style="font-weight:500">${c.name}</b><br><span style="font-size:12px;color:var(--muted)">${c.hint}</span></span><input type="range" min="0" max="100" value="${S.weights[c.id]}" data-act="weight" data-c="${c.id}"><span class="pct">${w[c.id]}%</span></div>`).join('')}
         <div style="display:flex;gap:8px;margin-top:10px"><button class="secondary" data-act="soon">${ic('plus','sm')}Add criterion</button><button class="secondary" data-act="soon">${ic('upload','sm')}Import from your framework</button></div>
       </div>
@@ -933,10 +949,10 @@ function overlayHTML(){
   if (o.type==='src'){
     const d = DIRS[o.k], s = d.sources[o.i];
     const rows = s.type==='internal'
-      ? [['Plant',s.plant],['Year',s.y],['Owner',s.o],['Type',s.kind],['Outcome',`<span class="pill ${statusTone(s.st)}">${s.st}</span>`],['Direction',`${d.name} · <span class="pill ${d.tone}" style="font-size:11px;padding:1px 8px">${d.signal}</span>`]]
+      ? [['Plant',s.plant],['Year',s.y],['Owner',s.o],['Type',s.kind],['Outcome',`<span class="pill ${statusTone(s.st)}">${s.st}</span>`],['Route',`${d.name} · <span class="pill ${d.tone}" style="font-size:11px;padding:1px 8px">${d.signal}</span>`]]
       : s.type==='patent'
-      ? [['Applicant',s.o],['Filed',s.y],['Status',`<span class="pill ${statusTone(s.st)}">${s.st}</span>`],['Direction',`${d.name} · <span class="pill ${d.tone}" style="font-size:11px;padding:1px 8px">${d.signal}</span>`]]
-      : [['From',s.o],['Published',s.y],['Type',s.st],['Direction',`${d.name} · <span class="pill ${d.tone}" style="font-size:11px;padding:1px 8px">${d.signal}</span>`]];
+      ? [['Applicant',s.o],['Filed',s.y],['Status',`<span class="pill ${statusTone(s.st)}">${s.st}</span>`],['Route',`${d.name} · <span class="pill ${d.tone}" style="font-size:11px;padding:1px 8px">${d.signal}</span>`]]
+      : [['From',s.o],['Published',s.y],['Type',s.st],['Route',`${d.name} · <span class="pill ${d.tone}" style="font-size:11px;padding:1px 8px">${d.signal}</span>`]];
     return `<div class="scrim" data-act="close"></div><div class="drawer">
       <div class="panel-h"><span class="tag ${s.type}">${tagLabel(s.type)}</span><div class="right"><button class="icon-btn" data-act="close">${ic('x')}</button></div></div>
       <div class="panel-b">
@@ -1015,7 +1031,7 @@ async function runCad(text){
   const a = {role:'assistant', kind:'directions', steps:[
     {t:'Reading blade_trailing_edge_rev_c.step', r:'Marked area: trailing edge bond line, between stations A and B', state:'wait'},
     {t:'Searching Teamcenter and SharePoint across 4 plants', r:'1 past project: an assisted sanding trial at Plant Hull', state:'wait'},
-    {t:'Searching patents and scientific literature', r:'61 relevant documents, grouped into 3 directions', state:'wait'},
+    {t:'Searching patents and scientific literature', r:`${DIR_KEYS.reduce((n,k)=>n+DIRS[k].counts.patent+DIRS[k].counts.paper,0)} relevant documents, grouped into 3 routes`, state:'wait'},
     {t:'Finding who owns this process step', r:'Production, Quality and the IP team', state:'wait'},
   ]};
   c.msgs.push(a); render();
@@ -1023,7 +1039,7 @@ async function runCad(text){
   const idx = c.msgs.length-1;
   const paint = () => { const el = document.getElementById('steps-'+idx); if (el) el.innerHTML = a.steps.map(stepHTML).join(''); else render(); const ch = $('#chat'); if (ch) ch.scrollTop = ch.scrollHeight; };
   for (const s of a.steps){ s.state='run'; paint(); await sleep(900); s.state='done'; paint(); await sleep(150); }
-  await typeInto(a, c.msgs.length-1, 'Three ways forward for the marked area: a robotic cell, assisted tools or a new process. I’ve also found who to go to, on the right.');
+  await typeInto(a, c.msgs.length-1, 'Three routes for the marked area: a robotic cell, assisted tools or a new process. I’ve also found who to go to, on the right.');
   c.phase = 'done'; S.reached = Math.max(S.reached,1); S.ctxCollapsed = true; S.busy = false; render();
 }
 const CANNED = [
@@ -1038,7 +1054,7 @@ async function sendPrompt(q){
   S.busy = true; const c = S.capture; c.phase = c.phase==='empty' ? 'chat' : c.phase;
   c.msgs.push({role:'user', text});
   const hit = CANNED.find(x => x.k.some(k => text.toLowerCase().includes(k)));
-  const ans = hit ? hit.a : 'Based on the files in this project and what others have published on trailing edge finishing, the strongest signal is behind robotic finishing cells, with assisted tools gone quiet and in-mould forming abandoned. Attach the drawing to see all three directions and who to involve.';
+  const ans = hit ? hit.a : 'Based on the files in this project and what others have published on trailing edge finishing, the strongest signal is behind robotic finishing cells, with assisted tools gone quiet and in-mould forming abandoned. Attach the drawing to see all three routes and who to involve.';
   const a = {role:'assistant', cites: hit ? hit.cites : null};
   c.msgs.push(a);
   await sleep(450);
@@ -1048,7 +1064,7 @@ async function sendPrompt(q){
 
 /* ==================== Memory chat ==================== */
 const MEM_QS = [
-  {q:'Have we looked at automating this step before?', a:'Yes. Aalborg compared three options and piloted a robotic cell. A new process was ruled out because others had dropped it. The only earlier attempt was Plant Hull’s assisted sanding trial in 2022, stopped after 10 weeks because rework did not improve. Full records linked.', cites:[['d-aa-te','Aalborg · Trailing edge finishing'],['d-hu-22','Hull · Assisted sanding trial']]},
+  {q:'Have we looked at automating this step before?', a:'Yes. Aalborg compared three routes and piloted a robotic cell. A new process was ruled out because others had dropped it. The only earlier attempt was Plant Hull’s assisted sanding trial in 2022, stopped after 10 weeks because rework did not improve. Full records linked.', cites:[['d-aa-te','Aalborg · Trailing edge finishing'],['d-hu-22','Hull · Assisted sanding trial']]},
   {q:'Why did Hull stop the assisted sanding trial?', a:'The balance arms could not follow the edge where it twists near max chord. By week three operators were unclipping them and sanding by hand, so rework stayed at 1 in 5 blades. Quality still depended on the operator, which fed into Aalborg’s later choice of a robotic cell.', cites:[['d-hu-22','Hull · Assisted sanding trial']]},
   {q:'What have we decided about trailing edges across plants?', a:'Two decisions: Hull stopped assisted sanding in 2022 because quality still depended on the operator, and Aalborg chose to pilot a robotic cell. Both point the same way: take human variation out of the bond line finish.', cites:[['d-hu-22','Hull · Assisted sanding'],['d-aa-te','Aalborg · Robotic cell']]},
 ];
