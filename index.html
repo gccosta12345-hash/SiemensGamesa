@@ -214,6 +214,26 @@ textarea.input{resize:vertical;min-height:84px;font-size:14px;line-height:1.5}
 .src .st{font-size:13.5px;font-weight:500}
 .src .sm{font-size:12px;color:var(--muted)}
 .src .ext{margin-left:auto;color:var(--faint)}
+.src.click{cursor:pointer;border-radius:8px}
+.src.click:hover .st{color:var(--blue)}
+.srcgroup{background:#fff;border:1px solid var(--border);border-radius:12px;padding:6px 16px 8px;margin-bottom:10px}
+.srcgroup .gh{display:flex;align-items:center;gap:10px;padding:8px 0 6px;border-bottom:1px solid #f0f0f2}
+.srcgroup .gh .dicon{width:28px;height:28px;border-radius:7px}
+.srcgroup .gh b{font-size:14.5px}
+.srcgroup .gh .cnt{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.srow{display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid #f3f3f5;cursor:pointer;border-radius:8px}
+.srow:last-child{border-bottom:none}
+.srow:hover{background:#fafbff}
+.srow:hover .st{color:var(--blue)}
+.srow .st{font-size:14px;font-weight:500}
+.srow .sm{font-size:12.5px;color:var(--muted)}
+.srow .sn{font-size:13px;color:#3f434a;margin-top:3px}
+.srow .rt{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.srow .rt svg{color:var(--faint)}
+.intro{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:13.5px;margin:4px 0 16px}
+.dl .k{color:var(--muted);font-weight:500}
+.keybox{background:#f6f8fc;border:1px solid #e1e8f7;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:12px}
 .foot{display:flex;align-items:center;justify-content:space-between;padding:12px 22px 18px;border-top:1px solid var(--border);flex-shrink:0;background:var(--panel)}
 .foot .note{color:var(--muted);font-size:13.5px;display:flex;align-items:center;gap:7px}
 
@@ -415,35 +435,46 @@ const DIRS = {
   robotic:{ name:'Robotic cell', icon:'trend', tone:'green', signal:'Active',
     desc:'Filings and published trials from manufacturers and research groups',
     short:'Force-controlled robot grinding and sanding of the bond line.',
-    spark:[1,1,2,2,3,5,6,8,9,11], counts:{patent:34, paper:19, internal:0},
+    spark:[1,1,2,2,3,5,6,8,9,11], counts:{patent:34, paper:19, internal:2},
     reasoning:['Patent filings rising every year since 2019, from blade makers and automation integrators','Two published field trials on full-scale blades report consistent edge quality','No dropped programmes found'],
     sources:[
-      {type:'patent', t:'Force-controlled robotic grinding of wind turbine blade edges', o:'Blade manufacturer (DK)', y:2024},
-      {type:'patent', t:'Automated sanding cell for composite blade trailing edges', o:'Automation integrator (DE)', y:2023},
-      {type:'paper', t:'Robotic finishing of large composite structures: a full-scale field trial', o:'Technical university (DK)', y:2024},
-      {type:'paper', t:'Adaptive path planning for robotic machining of variable-geometry blades', o:'Research institute (NL)', y:2023},
-      {type:'patent', t:'Mobile robot platform for in-mould blade post-processing', o:'Robotics company (JP)', y:2022},
+      {type:'patent', t:'Force-controlled robotic grinding of wind turbine blade edges', o:'Blade manufacturer (DK)', y:2024, st:'Granted', ab:'A robot with a compliant, force-controlled grinding head follows the trailing edge bond line using a laser profile scan taken just before grinding, so the path adapts to each blade.', key:'Path corrected in real time from the scanned edge profile.'},
+      {type:'patent', t:'Automated sanding cell for composite blade trailing edges', o:'Automation integrator (DE)', y:2023, st:'Pending', ab:'A gantry-mounted sanding cell with enclosed dust extraction, sized for blades up to 120 m. The blade stays in its root and tip fixtures.', key:'Enclosed extraction moving with the tool.'},
+      {type:'patent', t:'Mobile robot platform for in-mould blade post-processing', o:'Robotics company (JP)', y:2022, st:'Granted', ab:'A robot on a rail along the mould performs trimming and sanding while the blade is still in the mould, avoiding a separate finishing station.', key:'No extra station or blade handling.'},
+      {type:'patent', t:'Tool wear compensation for robotic abrasive finishing of composites', o:'Abrasives manufacturer (US)', y:2023, st:'Pending', ab:'Measures abrasive wear from motor current and adjusts contact force so the removed material stays constant along the edge.', key:'Consistent finish over a long edge.'},
+      {type:'patent', t:'Offline programming of finishing robots from blade CAD data', o:'Software company (FR)', y:2021, st:'Granted', ab:'Generates robot paths from the blade design model so new blade types need no manual teaching.', key:'Fits low volume with many blade types.'},
+      {type:'paper', t:'Robotic finishing of large composite structures: a full-scale field trial', o:'Technical university (DK)', y:2024, st:'Journal article', ab:'Ran robotic sanding on 12 full-length blades. Edge profile stayed within tolerance on all 12, and cycle time for the finishing step fell by 58%.', key:'Full-scale, repeatable edge quality.'},
+      {type:'paper', t:'Adaptive path planning for robotic machining of variable-geometry blades', o:'Research institute (NL)', y:2023, st:'Conference paper', ab:'Compares fixed and scan-corrected robot paths on blade sections; scan-corrected paths cut rework by two thirds.', key:'Scanning before machining matters most.'},
+      {type:'paper', t:'Dust exposure in automated versus manual blade finishing', o:'Occupational health institute (SE)', y:2022, st:'Journal article', ab:'Measured operator dust exposure at manual and enclosed robotic finishing stations; exposure fell below detection limits with enclosure.', key:'Large health and safety gain.'},
+      {type:'internal', t:'Robot-guided adhesive dispensing on web bonding', plant:'Plant Aalborg', o:'Plant Aalborg · Production engineering', y:2021, kind:'Related project', st:'In production', rec:'d-aa-21', ab:'Robot dispenses bonding paste along the shear webs on the Aalborg blade line.', key:'Same robot platform, safety case and offline programming already proven on the line.'},
+      {type:'internal', t:'Vision inspection at root-end drilling station', plant:'Plant Le Havre', o:'Plant Le Havre · Quality', y:2024, kind:'Related project', st:'In production', rec:'d-lh-24', ab:'Camera system checks bolt holes at the root end after drilling.', key:'Fixturing approach for holding a full blade in an automated cell.'},
     ]},
   assisted:{ name:'Assisted tools', icon:'clock', tone:'amber', signal:'Gone quiet',
     desc:'Early filings, little published since',
     short:'Hand-guided sanders, balancers and exoskeleton support for operators.',
-    spark:[2,4,6,5,3,2,1,1,0,1], counts:{patent:12, paper:7, internal:1},
+    spark:[2,4,6,5,3,2,1,1,0,1], counts:{patent:12, paper:7, internal:2},
     reasoning:['Filings peaked in 2018 and have dropped to almost zero','Published results show ergonomic gains, but little change in cycle time','Your own Plant Hull trial (2022) was stopped'],
     sources:[
-      {type:'internal', t:'Plant Hull · Assisted sanding trial on trailing edge, stopped', o:'Decision record · Teamcenter', y:2022, rec:'d-hu-22'},
-      {type:'patent', t:'Hand-guided sanding tool with active dust extraction', o:'Tool manufacturer (SE)', y:2019},
-      {type:'paper', t:'Exoskeleton support for overhead finishing in blade production', o:'University (DE)', y:2020},
-      {type:'patent', t:'Weight-balanced arm for manual blade surface treatment', o:'Equipment supplier (DK)', y:2018},
+      {type:'internal', t:'Assisted sanding trial on the trailing edge', plant:'Plant Hull', o:'Plant Hull · Process engineering', y:2022, kind:'Past attempt', st:'Stopped', rec:'d-hu-22', ab:'Ten-week trial of hand-guided sanders with balance arms on one finishing station.', key:'Ergonomics improved, but cycle time and rework did not change. Stopped after 10 weeks.'},
+      {type:'internal', t:'Ergonomics survey of finishing stations', plant:'Plant Aalborg', o:'Plant Aalborg · HSE', y:2023, kind:'Related project', st:'Report', ab:'Survey of 40 operators across finishing stations.', key:'Trailing edge sanding rated the most strenuous task; vibration exposure close to the daily limit.'},
+      {type:'patent', t:'Hand-guided sanding tool with active dust extraction', o:'Tool manufacturer (SE)', y:2019, st:'Granted', ab:'A hand-held orbital sander with a shroud that keeps extraction in contact with the curved edge.', key:'Less dust, operator still sets quality.'},
+      {type:'patent', t:'Weight-balanced arm for manual blade surface treatment', o:'Equipment supplier (DK)', y:2018, st:'Lapsed', ab:'A counterbalanced arm carries the weight of the sanding tool so the operator only guides it.', key:'Lapsed in 2022; no follow-up filings.'},
+      {type:'patent', t:'Vibration-damped handle for composite finishing tools', o:'Tool manufacturer (DE)', y:2017, st:'Granted', ab:'Handle design that reduces vibration transmitted to the operator during long sanding tasks.', key:'Ergonomic only.'},
+      {type:'paper', t:'Exoskeleton support for overhead finishing in blade production', o:'University (DE)', y:2020, st:'Journal article', ab:'Passive shoulder exoskeletons reduced muscle load by 30% during overhead sanding, with no change in task time.', key:'Ergonomic gain, no productivity gain.'},
+      {type:'paper', t:'Operator variability in manual trailing edge finishing', o:'Technical university (UK)', y:2019, st:'Conference paper', ab:'Measured edge profiles from 8 operators; the spread between operators was larger than the tolerance band.', key:'The problem is variation, not effort.'},
     ]},
   process:{ name:'New process', icon:'alert', tone:'red', signal:'Abandoned',
     desc:'Trials reported, then filings dropped',
     short:'Form the trailing edge in the mould to remove post-finishing.',
-    spark:[1,3,5,6,4,2,0,0,0,0], counts:{patent:9, paper:5, internal:0},
+    spark:[1,3,5,6,4,2,0,0,0,0], counts:{patent:9, paper:5, internal:1},
     reasoning:['Trials reported 2017 to 2019, then no new filings since 2021','Consortium report cites rework rates on full-length blades','Two applicants let their filings lapse'],
     sources:[
-      {type:'paper', t:'Co-cured trailing edge inserts: results from full-length blade trials', o:'EU research consortium', y:2019},
-      {type:'patent', t:'In-mould trailing edge forming to eliminate post-finishing', o:'Blade manufacturer (ES)', y:2018},
-      {type:'patent', t:'Pre-fabricated trailing edge profile for blade shells (lapsed)', o:'Composites supplier (US)', y:2017},
+      {type:'internal', t:'In-mould trailing edge forming assessment', plant:'Global innovation management', o:'Global innovation management', y:2020, kind:'Evaluated', st:'Not pursued', rec:'d-gl-20', ab:'Desk study of in-mould forming using external trial results and supplier input.', key:'Not pursued: rework on full-length blades in external trials, and filings slowing.'},
+      {type:'patent', t:'In-mould trailing edge forming to eliminate post-finishing', o:'Blade manufacturer (ES)', y:2018, st:'Lapsed', ab:'A shaped insert placed in the mould forms the final trailing edge profile during infusion.', key:'Lapsed in 2021.'},
+      {type:'patent', t:'Pre-fabricated trailing edge profile for blade shells', o:'Composites supplier (US)', y:2017, st:'Lapsed', ab:'A pultruded edge profile bonded into the shell during closing.', key:'Lapsed in 2020.'},
+      {type:'patent', t:'Flexible mould flange for net-shape blade edges', o:'Mould maker (DK)', y:2019, st:'Withdrawn', ab:'A flexible flange on the mould edge to produce a near-net trailing edge.', key:'Application withdrawn.'},
+      {type:'paper', t:'Co-cured trailing edge inserts: results from full-length blade trials', o:'EU research consortium', y:2019, st:'Project report', ab:'Trialled co-cured inserts on 6 blades. Short sections met tolerance, but 4 of 6 full-length blades needed rework where inserts shifted during infusion.', key:'Works on sections, not at full length.'},
+      {type:'paper', t:'Net-shape manufacturing of composite edges: a review', o:'University (NL)', y:2021, st:'Journal article', ab:'Reviews net-shape edge methods across industries; notes no published full-scale blade success since 2019.', key:'Field has gone quiet.'},
     ]},
 };
 const DIR_KEYS = ['robotic','assisted','process'];
@@ -738,20 +769,39 @@ function viewCapture(){
   </section>${side}`;
 }
 
+const SRC_LABEL = {patent:'Patents', paper:'Literature', internal:'Your projects'};
+const statusTone = st => ({'Granted':'green','In production':'green','Pending':'blue','Lapsed':'grey','Withdrawn':'grey','Stopped':'red','Not pursued':'red','Report':'grey'})[st] || 'outline';
+const tagLabel = t => t==='internal' ? 'Yours' : t;
+function srcRow(k, i, s, full){
+  const meta = s.type==='internal' ? `${s.o} · ${s.y}` : `${s.o} · ${s.y}${s.type==='paper'?' · '+s.st:''}`;
+  const right = s.type==='internal' ? `<span class="pill grey" style="font-size:11.5px">${s.kind}</span><span class="pill ${statusTone(s.st)}" style="font-size:11.5px">${s.st}</span>`
+              : s.type==='patent' ? `<span class="pill ${statusTone(s.st)}" style="font-size:11.5px">${s.st}</span>` : '';
+  return `<div class="srow" data-act="src" data-k="${k}" data-i="${i}"><span class="tag ${s.type}">${tagLabel(s.type)}</span><div style="min-width:0"><div class="st">${s.t}</div><div class="sm">${meta}</div>${full?`<div class="sn">${s.key}</div>`:''}</div><div class="rt">${right}${ic('chevright','sm')}</div></div>`;
+}
+function sourceList(f){
+  const intro = f==='internal'
+    ? `<div class="intro">${ic('db','sm')}Projects from your plants related to these directions, from Teamcenter, SharePoint and decision records.</div>`
+    : `<div class="intro">${ic('link','sm')}Most relevant ${f==='patent'?'patent families':'publications'} for each direction. Click one to see why it matters.</div>`;
+  return intro + DIR_KEYS.map(k => {
+    const d = DIRS[k], items = d.sources.map((s,i)=>[s,i]).filter(([s])=>s.type===f);
+    const total = d.counts[f];
+    return `<div class="srcgroup"><div class="gh"><div class="dicon ${d.tone}">${ic(d.icon,'sm')}</div><b>${d.name}</b><span class="pill ${d.tone}" style="font-size:11.5px">${d.signal}</span><span class="cnt">${f==='internal' ? `${total} ${total===1?'project':'projects'}` : `${items.length} most relevant of ${total}`}</span></div>
+      ${items.length ? items.map(([s,i])=>srcRow(k,i,s,true)).join('') : `<div style="color:var(--muted);font-size:13.5px;padding:10px 4px">No ${f==='internal'?'projects in your plants':SRC_LABEL[f].toLowerCase()} found for this direction.</div>`}</div>`;
+  }).join('');
+}
 function viewExplore(){
   const f = S.explore.filter;
   const tot = k => DIR_KEYS.reduce((a,d)=>a+DIRS[d].counts[k],0);
   const chip = (id,label,n) => `<button class="fchip ${f===id?'on':''}" data-act="filter" data-f="${id}">${label}<span class="n">${n}</span></button>`;
   const cards = DIR_KEYS.map(k => {
     const d = DIRS[k], open = S.explore.open===k;
-    const srcs = d.sources.filter(s => f==='all' || s.type===f);
     const body = open ? `<div class="dbody fade-in">
       <div>
         <div class="stats"><div class="stat"><div class="v">${d.counts.patent}</div><div class="l">Patents</div></div><div class="stat"><div class="v">${d.counts.paper}</div><div class="l">Papers</div></div><div class="stat"><div class="v">${d.counts.internal}</div><div class="l">Yours</div></div></div>
         <div class="why"><h4>Why "${d.signal}"</h4><ul>${d.reasoning.map(r=>`<li>${r}</li>`).join('')}</ul></div>
       </div>
-      <div><div class="why"><h4>Sources${f!=='all'?` · ${f==='internal'?'your projects':f+'s'}`:''}</h4></div>
-        ${srcs.length?srcs.map(s=>`<div class="src" ${s.rec?`data-act="openrec" data-id="${s.rec}" style="cursor:pointer"`:''}><span class="tag ${s.type}">${s.type==='internal'?'Yours':s.type}</span><div><div class="st">${s.t}</div><div class="sm">${s.o} · ${s.y}</div></div><span class="ext">${ic('ext','sm')}</span></div>`).join(''):`<div style="color:var(--muted);font-size:13.5px;padding:8px 0">No ${f==='internal'?'internal projects':f+'s'} found for this direction.${f==='internal'?' Nobody in your plants has tried it yet.':''}</div>`}
+      <div><div class="why"><h4>Sources</h4></div>
+        ${d.sources.map((s,i)=>srcRow(k,i,s,false)).join('')}
       </div></div>` : '';
     return `<div class="dcard ${open?'open':''}"><div class="top" data-act="toggle" data-k="${k}">
       <div class="dicon ${d.tone}">${ic(d.icon)}</div>
@@ -764,7 +814,7 @@ function viewExplore(){
     <div class="panel-h"><h2>Landscape</h2><span class="sub" style="margin-left:auto">${PROJECT.name} · 3 directions</span></div>
     <div class="panel-b">
       <div class="filters">${chip('all','All sources',tot('patent')+tot('paper')+tot('internal'))}${chip('patent','Patents',tot('patent'))}${chip('paper','Literature',tot('paper'))}${chip('internal','Your projects',tot('internal'))}</div>
-      ${cards}
+      ${f==='all' ? cards : sourceList(f)}
     </div>
     <div class="foot"><span class="note">${ic('link','sm')}Every signal links to its sources</span><button class="primary" data-act="nav" data-v="compare">Compare options ${ic('arrow','sm')}</button></div>
   </section>`;
@@ -888,10 +938,27 @@ function overlayHTML(){
         <div style="display:flex;gap:6px;margin-top:8px">${['High','Medium','Low'].map(x=>`<button class="pillbtn ${x===v?'on':''}" style="padding:5px 14px;font-size:13px" data-act="soon">${x}</button>`).join('')}</div>
       </div></div>`;
   }
+  if (o.type==='src'){
+    const d = DIRS[o.k], s = d.sources[o.i];
+    const rows = s.type==='internal'
+      ? [['Plant',s.plant],['Year',s.y],['Owner',s.o],['Type',s.kind],['Outcome',`<span class="pill ${statusTone(s.st)}">${s.st}</span>`],['Direction',`${d.name} · <span class="pill ${d.tone}" style="font-size:11px;padding:1px 8px">${d.signal}</span>`]]
+      : s.type==='patent'
+      ? [['Applicant',s.o],['Filed',s.y],['Status',`<span class="pill ${statusTone(s.st)}">${s.st}</span>`],['Direction',`${d.name} · <span class="pill ${d.tone}" style="font-size:11px;padding:1px 8px">${d.signal}</span>`]]
+      : [['From',s.o],['Published',s.y],['Type',s.st],['Direction',`${d.name} · <span class="pill ${d.tone}" style="font-size:11px;padding:1px 8px">${d.signal}</span>`]];
+    return `<div class="scrim" data-act="close"></div><div class="drawer">
+      <div class="panel-h"><span class="tag ${s.type}">${tagLabel(s.type)}</span><div class="right"><button class="icon-btn" data-act="close">${ic('x')}</button></div></div>
+      <div class="panel-b">
+        <h3 style="margin:0 0 12px;font-size:18px;line-height:1.35">${s.t}</h3>
+        <div class="dl">${rows.map(r=>`<div class="k">${r[0]}</div><div>${r[1]}</div>`).join('')}</div>
+        <div class="why"><h4>${s.type==='internal'?'Summary':'Abstract'}</h4></div><p style="margin:0;font-size:14px">${s.ab}</p>
+        <div class="keybox"><b>${s.type==='internal'?'What we learned':'Why it matters here'}:</b> ${s.key}</div>
+        <div style="display:flex;gap:8px;margin-top:18px">${s.rec?`<button class="primary" data-act="openrec" data-id="${s.rec}">${ic('book','sm')}Open decision record</button>`:''}<button class="secondary" data-act="soon">${ic('ext','sm')}${s.type==='internal'?'Open in Teamcenter':'Open original'}</button></div>
+      </div></div>`;
+  }
   if (o.type==='sources'){
     return `<div class="scrim" data-act="close"></div><div class="drawer">
       <div class="panel-h"><h2>All sources</h2><div class="right"><button class="icon-btn" data-act="close">${ic('x')}</button></div></div>
-      <div class="panel-b">${DIR_KEYS.map(k=>`<div class="why" style="margin-top:8px"><h4>${DIRS[k].name} · <span class="pill ${DIRS[k].tone}" style="font-size:11px;padding:1px 8px">${DIRS[k].signal}</span></h4></div>${DIRS[k].sources.map(s=>`<div class="src"><span class="tag ${s.type}">${s.type==='internal'?'Yours':s.type}</span><div><div class="st">${s.t}</div><div class="sm">${s.o} · ${s.y}</div></div><span class="ext">${ic('ext','sm')}</span></div>`).join('')}`).join('')}</div></div>`;
+      <div class="panel-b">${DIR_KEYS.map(k=>`<div class="why" style="margin-top:8px"><h4>${DIRS[k].name} · <span class="pill ${DIRS[k].tone}" style="font-size:11px;padding:1px 8px">${DIRS[k].signal}</span></h4></div>${DIRS[k].sources.map((s,i)=>srcRow(k,i,s,false)).join('')}`).join('')}</div></div>`;
   }
   if (o.type==='decide'){
     const r = ranked(), win = o.choice || r[0];
@@ -1058,6 +1125,7 @@ document.addEventListener('click', e => {
     case 'send': sendPrompt(); break;
     case 'request': S.capture.requested=true; render(); toast('Review requests sent to Production, Quality and IP team'); break;
     case 'filter': S.explore.filter=el.dataset.f; render(); break;
+    case 'src': S.overlay={type:'src', k:el.dataset.k, i:+el.dataset.i}; render(); break;
     case 'toggle': S.explore.open = S.explore.open===el.dataset.k ? null : el.dataset.k; S.reached=Math.max(S.reached, S.reached>=1?2:0); render(); break;
     case 'cell': S.overlay={type:'cell', k:el.dataset.k, c:el.dataset.c}; render(); break;
     case 'sources': S.overlay={type:'sources'}; render(); break;
