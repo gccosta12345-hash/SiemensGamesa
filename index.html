@@ -30,8 +30,9 @@ svg.i.lg{width:22px;height:22px}
 /* ---------- Sidebar ---------- */
 .sidebar{width:228px;flex-shrink:0;display:flex;flex-direction:column;padding:8px 0 4px 12px}
 .brand{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 14px 8px}
-.logo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:25px;letter-spacing:-.5px}
-.logo svg{width:24px;height:24px}
+.logo{display:flex;align-items:center;gap:5px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:28px;line-height:1;letter-spacing:-.2px;color:#111}
+.logo svg{width:20px;height:20px}
+.logo span{display:block;height:20px;line-height:20px;transform:translateY(.5px)}
 .brand .collapse{color:var(--muted);padding:4px;border-radius:6px}
 .brand .collapse:hover{background:#e6e6e9}
 .divider{height:1px;background:#d9d9dd;margin:0 10px 12px}
@@ -401,7 +402,7 @@ const P = {
   upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
 };
 const ic = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24">${P[n]||''}</svg>`;
-const LOGO = `<svg viewBox="0 0 24 24"><path fill="#111" d="M1 3h22v5.2H15V22H9.4V8.2H6.6v4.6H1z"/></svg>`;
+const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#111" d="M11 0H32V11H21V32H11V21H0V11H11Z"/></svg>`;
 
 /* ==================== Demo content ==================== */
 const PROJECT = {
@@ -582,7 +583,7 @@ function renderSidebar(){
   const done = n => S.reached>=n ? `<span class="done">${ic('check','xs')}</span>` : '';
   const pending = S.decisions.filter(d=>d.status==='In review').length;
   $('#sidebar').innerHTML = `
-    <div class="brand"><div class="logo">${LOGO}ANKAR</div><button class="collapse" data-act="soon">${ic('panel')}</button></div>
+    <div class="brand"><div class="logo">${LOGO}<span>ANKAR</span></div><button class="collapse" data-act="soon">${ic('panel')}</button></div>
     <div class="divider"></div>
     <div class="ws" data-act="soon"><div class="mark">SG</div><div><div class="t">Siemens Gamesa</div><div class="s">Plant Aalborg</div></div>${ic('chevdown','sm')}</div>
     <nav class="nav">
