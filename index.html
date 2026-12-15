@@ -435,7 +435,7 @@ const DIRS = {
   robotic:{ name:'Robotic cell', icon:'trend', tone:'green', signal:'Active',
     desc:'Filings and published trials from manufacturers and research groups',
     short:'Force-controlled robot grinding and sanding of the bond line.',
-    spark:[1,1,2,2,3,5,6,8,9,11], counts:{patent:34, paper:19, internal:2},
+    spark:[1,1,2,2,3,5,6,8,9,11], counts:{patent:34, paper:19, internal:0},
     reasoning:['Patent filings rising every year since 2019, from blade makers and automation integrators','Two published field trials on full-scale blades report consistent edge quality','No dropped programmes found'],
     sources:[
       {type:'patent', t:'Force-controlled robotic grinding of wind turbine blade edges', o:'Blade manufacturer (DK)', y:2024, st:'Granted', ab:'A robot with a compliant, force-controlled grinding head follows the trailing edge bond line using a laser profile scan taken just before grinding, so the path adapts to each blade.', key:'Path corrected in real time from the scanned edge profile.'},
@@ -446,17 +446,14 @@ const DIRS = {
       {type:'paper', t:'Robotic finishing of large composite structures: a full-scale field trial', o:'Technical university (DK)', y:2024, st:'Journal article', ab:'Ran robotic sanding on 12 full-length blades. Edge profile stayed within tolerance on all 12, and cycle time for the finishing step fell by 58%.', key:'Full-scale, repeatable edge quality.'},
       {type:'paper', t:'Adaptive path planning for robotic machining of variable-geometry blades', o:'Research institute (NL)', y:2023, st:'Conference paper', ab:'Compares fixed and scan-corrected robot paths on blade sections; scan-corrected paths cut rework by two thirds.', key:'Scanning before machining matters most.'},
       {type:'paper', t:'Dust exposure in automated versus manual blade finishing', o:'Occupational health institute (SE)', y:2022, st:'Journal article', ab:'Measured operator dust exposure at manual and enclosed robotic finishing stations; exposure fell below detection limits with enclosure.', key:'Large health and safety gain.'},
-      {type:'internal', t:'Robot-guided adhesive dispensing on web bonding', plant:'Plant Aalborg', o:'Plant Aalborg · Production engineering', y:2021, kind:'Related project', st:'In production', rec:'d-aa-21', ab:'Robot dispenses bonding paste along the shear webs on the Aalborg blade line.', key:'Same robot platform, safety case and offline programming already proven on the line.'},
-      {type:'internal', t:'Vision inspection at root-end drilling station', plant:'Plant Le Havre', o:'Plant Le Havre · Quality', y:2024, kind:'Related project', st:'In production', rec:'d-lh-24', ab:'Camera system checks bolt holes at the root end after drilling.', key:'Fixturing approach for holding a full blade in an automated cell.'},
     ]},
   assisted:{ name:'Assisted tools', icon:'clock', tone:'amber', signal:'Gone quiet',
     desc:'Early filings, little published since',
     short:'Hand-guided sanders, balancers and exoskeleton support for operators.',
-    spark:[2,4,6,5,3,2,1,1,0,1], counts:{patent:12, paper:7, internal:2},
-    reasoning:['Filings peaked in 2018 and have dropped to almost zero','Published results show ergonomic gains, but little change in cycle time','Your own Plant Hull trial (2022) was stopped'],
+    spark:[2,4,6,5,3,2,1,1,0,1], counts:{patent:12, paper:7, internal:1},
+    reasoning:['Filings peaked in 2018 and have dropped to almost zero','Published results show ergonomic gains, but little change in cycle time','Your only past project, the Plant Hull trial (2022), was stopped'],
     sources:[
-      {type:'internal', t:'Assisted sanding trial on the trailing edge', plant:'Plant Hull', o:'Plant Hull · Process engineering', y:2022, kind:'Past attempt', st:'Stopped', rec:'d-hu-22', ab:'Ten-week trial of hand-guided sanders with balance arms on one finishing station.', key:'Ergonomics improved, but cycle time and rework did not change. Stopped after 10 weeks.'},
-      {type:'internal', t:'Ergonomics survey of finishing stations', plant:'Plant Aalborg', o:'Plant Aalborg · HSE', y:2023, kind:'Related project', st:'Report', ab:'Survey of 40 operators across finishing stations.', key:'Trailing edge sanding rated the most strenuous task; vibration exposure close to the daily limit.'},
+      {type:'internal', t:'Assisted sanding trial on the trailing edge', plant:'Plant Hull', o:'Plant Hull · Process engineering', y:2022, kind:'Past attempt', st:'Stopped', rec:'d-hu-22', ab:'Ten-week trial of hand-guided sanders on balance arms at one finishing station.', key:'The arms could not follow the edge where it twists near max chord. Operators unclipped them and sanded by hand, so rework stayed at 1 in 5 blades.'},
       {type:'patent', t:'Hand-guided sanding tool with active dust extraction', o:'Tool manufacturer (SE)', y:2019, st:'Granted', ab:'A hand-held orbital sander with a shroud that keeps extraction in contact with the curved edge.', key:'Less dust, operator still sets quality.'},
       {type:'patent', t:'Weight-balanced arm for manual blade surface treatment', o:'Equipment supplier (DK)', y:2018, st:'Lapsed', ab:'A counterbalanced arm carries the weight of the sanding tool so the operator only guides it.', key:'Lapsed in 2022; no follow-up filings.'},
       {type:'patent', t:'Vibration-damped handle for composite finishing tools', o:'Tool manufacturer (DE)', y:2017, st:'Granted', ab:'Handle design that reduces vibration transmitted to the operator during long sanding tasks.', key:'Ergonomic only.'},
@@ -466,10 +463,9 @@ const DIRS = {
   process:{ name:'New process', icon:'alert', tone:'red', signal:'Abandoned',
     desc:'Trials reported, then filings dropped',
     short:'Form the trailing edge in the mould to remove post-finishing.',
-    spark:[1,3,5,6,4,2,0,0,0,0], counts:{patent:9, paper:5, internal:1},
+    spark:[1,3,5,6,4,2,0,0,0,0], counts:{patent:9, paper:5, internal:0},
     reasoning:['Trials reported 2017 to 2019, then no new filings since 2021','Consortium report cites rework rates on full-length blades','Two applicants let their filings lapse'],
     sources:[
-      {type:'internal', t:'In-mould trailing edge forming assessment', plant:'Global innovation management', o:'Global innovation management', y:2020, kind:'Evaluated', st:'Not pursued', rec:'d-gl-20', ab:'Desk study of in-mould forming using external trial results and supplier input.', key:'Not pursued: rework on full-length blades in external trials, and filings slowing.'},
       {type:'patent', t:'In-mould trailing edge forming to eliminate post-finishing', o:'Blade manufacturer (ES)', y:2018, st:'Lapsed', ab:'A shaped insert placed in the mould forms the final trailing edge profile during infusion.', key:'Lapsed in 2021.'},
       {type:'patent', t:'Pre-fabricated trailing edge profile for blade shells', o:'Composites supplier (US)', y:2017, st:'Lapsed', ab:'A pultruded edge profile bonded into the shell during closing.', key:'Lapsed in 2020.'},
       {type:'patent', t:'Flexible mould flange for net-shape blade edges', o:'Mould maker (DK)', y:2019, st:'Withdrawn', ab:'A flexible flange on the mould edge to produce a near-net trailing edge.', key:'Application withdrawn.'},
@@ -509,11 +505,8 @@ const REVIEWERS = [
 ];
 
 const SEED_DECISIONS = [
-  {id:'d-lh-24', date:'Mar 2024', plant:'Plant Le Havre', topic:'Root-end bolt hole inspection', decision:'Automated vision inspection at the drilling station', why:'Removed the manual gauge step; inspection data now logged per blade', notChosen:'Manual gauge with digital logging: error rate unchanged in trial', status:'Approved', reviewers:['PR','QA'], tags:['Inspection']},
-  {id:'d-hu-22', date:'Sep 2022', plant:'Plant Hull', topic:'Trailing edge assisted sanding trial', decision:'Stop the trial after 10 weeks', why:'Ergonomics improved, but cycle time did not change. The bottleneck is consistency of the bond line, not operator effort.', notChosen:'Rolling out assisted tools to all lines', status:'Stopped', reviewers:['PR','QA'], tags:['Finishing','Negative result'],
-    expert:{who:'Process engineer · Plant Hull · 22 years in blade finishing', text:'The tools made the job easier on the body, but we still had to rework the same spots. If you want to fix finishing, fix the geometry of the bond line or take the human variation out.'}},
-  {id:'d-aa-21', date:'Jun 2021', plant:'Plant Aalborg', topic:'Web bonding adhesive dispensing', decision:'Robot-guided adhesive dispensing', why:'Adhesive use down, bead quality repeatable across shifts', notChosen:'Semi-automatic dispensing carts', status:'Approved', reviewers:['PR','QA','IP'], tags:['Bonding']},
-  {id:'d-gl-20', date:'Feb 2020', plant:'Global innovation management', topic:'In-mould trailing edge forming', decision:'Not pursued', why:'External trials showed rework on full-length blades; filings across the industry slowing', notChosen:'Joining an external consortium trial', status:'Not pursued', reviewers:['IP'], tags:['Finishing']},
+  {id:'d-hu-22', date:'Sep 2022', plant:'Plant Hull', topic:'Trailing edge assisted sanding trial', decision:'Stop the trial after 10 weeks', why:'The balance arms could not follow the edge where it twists near max chord. By week three operators were unclipping them and sanding by hand, so rework stayed at 1 in 5 blades.', notChosen:'Rolling out assisted tools to all lines', status:'Stopped', reviewers:['PR','QA'], tags:['Finishing','Negative result'],
+    expert:{who:'Process engineer · Plant Hull · 22 years in blade finishing', text:'On the straight run the arms were great. Where the edge twists, they fought you, so people took them off. The quality still came down to whoever was holding the sander.'}},
 ];
 
 const PIPE = [
@@ -522,7 +515,7 @@ const PIPE = [
   {id:'p3', t:'Root-end drilling dust', s:'Dust exposure at root drilling station', by:'Shop floor · Root end', plant:'Plant Le Havre', stage:'Explore', ev:'Medium', upd:'4 days ago'},
   {id:'p4', t:'Lightning receptor assembly', s:'Tip receptor fitting takes two operators', by:'Production', plant:'Plant Aalborg', stage:'Explore', ev:'Low', upd:'1 week ago'},
   {id:'p5', t:'Mould release agent reduction', s:'Lower consumption and emissions', by:'Sustainability', plant:'Plant Aalborg', stage:'Need', ev:null, upd:'1 week ago'},
-  {id:'p6', t:'Vacuum bag leak detection', s:'Find leaks before infusion starts', by:'Shop floor · Moulding', plant:'Plant Hull', stage:'Decided', ev:'High', upd:'3 weeks ago'},
+  {id:'p6', t:'Vacuum bag leak detection', s:'Find leaks before infusion starts', by:'Shop floor · Moulding', plant:'Plant Hull', stage:'Compare', ev:'High', upd:'3 weeks ago'},
 ];
 const STAGE_COL = {Need:'#a1a1aa', Capture:'#f59e0b', Explore:'#8b5cf6', Compare:'#3b82f6', Decided:'#16a34a', 'In review':'#0ea5e9'};
 
@@ -656,7 +649,7 @@ function viewPipeline(){
       <td><span class="stage"><i style="background:${STAGE_COL[stage]}"></i>${stage}</span></td>
       <td>${evp}</td><td style="color:var(--muted)">${upd}</td></tr>`;
   }).join('');
-  const nDec = 38 + (S.decisions.length - SEED_DECISIONS.length);
+  const nDec = S.decisions.length;
   const feed = [...S.decisions].slice(0,5).map(d => {
     const c = d.status==='Approved' ? ['#dcfce7','#15803d'] : d.status==='Stopped' || d.status==='Not pursued' ? ['#fee2e2','#b91c1c'] : ['#e0f2fe','#0369a1'];
     const ab = d.plant.replace('Plant ','').slice(0,2).toUpperCase();
@@ -675,8 +668,8 @@ function viewPipeline(){
       <div class="kpis">
         <div class="kpi"><div class="l">Open needs from the shop floor</div><div class="v">14</div><div class="s">6 raised this month</div></div>
         <div class="kpi"><div class="l">Candidates in selection</div><div class="v">5</div><div class="s">Scored on the same criteria</div></div>
-        <div class="kpi"><div class="l">Decisions in shared memory</div><div class="v">${nDec}</div><div class="s">4 plants and global teams</div></div>
-        <div class="kpi"><div class="l">Past attempts surfaced</div><div class="v">${9 + (S.reached>=1?1:0)}</div><div class="s">Repeats avoided this year</div></div>
+        <div class="kpi"><div class="l">Decisions in shared memory</div><div class="v">${nDec}</div><div class="s">Shared across 4 plants</div></div>
+        <div class="kpi"><div class="l">Past attempts surfaced</div><div class="v">1</div><div class="s">Plant Hull assisted sanding, 2022</div></div>
       </div>
       <table class="ptable"><thead><tr><th>Topic</th><th>Raised by</th><th>Plant</th><th>Stage</th><th>Evidence</th><th>Updated</th></tr></thead><tbody>${rows||'<tr><td colspan=6 style="color:var(--muted)">No topics for this plant.</td></tr>'}</tbody></table>
     </div>
@@ -687,7 +680,7 @@ function viewPipeline(){
       <div class="flow">
         <div class="src-b"><span>Plant Aalborg</span><span>Other plants</span><span>Global innovation</span><span>Patent office</span></div>
         <div class="arrow">${ic('arrowdown','sm')}</div>
-        <div class="mem"><b>${nDec} decisions with their reasoning</b><span>Needs, evidence, decisions and why, in one place</span></div>
+        <div class="mem"><b>${nDec===1?'1 decision with its reasoning':nDec+' decisions with their reasoning'}</b><span>Needs, evidence, decisions and why, in one place</span></div>
       </div>
       <div class="side-note" style="margin-top:4px">Recent decisions</div>
       <div class="feed">${feed}</div>
@@ -729,7 +722,7 @@ function renderMsg(m, i){
   if (m.text!==undefined) body += `<div id="typed-${i}" class="${m.typing?'cursor':''}" style="${m.steps?'margin-top:12px':''}">${m.html||esc(m.text)}</div>`;
   if (m.kind==='directions' && !m.typing){
     body += `<div class="dirs ${xfx}">${DIR_KEYS.map(k=>{const d=DIRS[k];return `<div class="dir"><div class="t">${d.name}</div><div class="d">${d.short}</div><div class="c">${d.counts.patent} patents · ${d.counts.paper} papers${d.counts.internal?` · ${d.counts.internal} of yours`:''}</div></div>`}).join('')}</div>
-      <div class="callout ${xfx}">${ic('history','sm')}<div><b>Found in your own records:</b> Plant Hull trialled assisted sanding on this step in 2022 and stopped it. <a data-act="openrec" data-id="d-hu-22">See the reasoning</a></div></div>
+      <div class="callout ${xfx}">${ic('history','sm')}<div><b>Found in your own records:</b> Plant Hull trialled assisted sanding on this step in 2022 and stopped it after 10 weeks. <a data-act="openrec" data-id="d-hu-22">See the reasoning</a></div></div>
       <div class="actions ${xfx}"><button class="pillbtn on" data-act="nav" data-v="explore">Explore directions</button><button class="pillbtn" data-act="nav" data-v="compare">Compare options</button></div>`;
   }
   if (m.cites && !m.typing) body += `<div class="${xfx}" style="margin-top:8px">${m.cites.map(c=>`<span class="cite" data-act="openrec" data-id="${c[0]}">${ic('link','xs')}${c[1]}</span>`).join('')}</div>`;
@@ -780,13 +773,13 @@ function srcRow(k, i, s, full){
 }
 function sourceList(f){
   const intro = f==='internal'
-    ? `<div class="intro">${ic('db','sm')}Projects from your plants related to these directions, from Teamcenter, SharePoint and decision records.</div>`
+    ? `<div class="intro">${ic('db','sm')}Searched Teamcenter, SharePoint and decision records across 4 plants. One past project touches this step.</div>`
     : `<div class="intro">${ic('link','sm')}Most relevant ${f==='patent'?'patent families':'publications'} for each direction. Click one to see why it matters.</div>`;
   return intro + DIR_KEYS.map(k => {
     const d = DIRS[k], items = d.sources.map((s,i)=>[s,i]).filter(([s])=>s.type===f);
     const total = d.counts[f];
     return `<div class="srcgroup"><div class="gh"><div class="dicon ${d.tone}">${ic(d.icon,'sm')}</div><b>${d.name}</b><span class="pill ${d.tone}" style="font-size:11.5px">${d.signal}</span><span class="cnt">${f==='internal' ? `${total} ${total===1?'project':'projects'}` : `${items.length} most relevant of ${total}`}</span></div>
-      ${items.length ? items.map(([s,i])=>srcRow(k,i,s,true)).join('') : `<div style="color:var(--muted);font-size:13.5px;padding:10px 4px">No ${f==='internal'?'projects in your plants':SRC_LABEL[f].toLowerCase()} found for this direction.</div>`}</div>`;
+      ${items.length ? items.map(([s,i])=>srcRow(k,i,s,true)).join('') : `<div style="color:var(--muted);font-size:13.5px;padding:10px 4px">${f==='internal'?'Never tried in any of your plants.':`No ${SRC_LABEL[f].toLowerCase()} found for this direction.`}</div>`}</div>`;
   }).join('');
 }
 function viewExplore(){
@@ -861,11 +854,10 @@ function viewRemember(){
   const notes = (d.notes||[]).map(n=>`<div class="expert fade-in"><div class="who2">Reasoning note · Gustavo Costa · just now</div>${esc(n)}</div>`).join('');
   const chat = S.memChat.length ? `<div class="later">TWO YEARS LATER</div>${S.memChat.map((m,i)=>renderMsg(m,'m'+i)).join('')}` : '';
   return `<section class="panel rlist">
-    <div class="panel-h"><h2>Decision memory</h2><span class="sub" style="margin-left:auto">${38 + S.decisions.length - SEED_DECISIONS.length} records</span></div>
+    <div class="panel-h"><h2>Decision memory</h2><span class="sub" style="margin-left:auto">${S.decisions.length} record${S.decisions.length===1?'':'s'}</span></div>
     <div class="panel-b">
       <div class="search">${ic('search','sm')}<input placeholder="Search decisions, reasons, plants"></div>
       ${S.decisions.map(recCard).join('')}
-      <div style="font-size:12.5px;color:var(--faint);text-align:center;padding:6px">+ ${38 - SEED_DECISIONS.length} older records from 4 plants</div>
     </div></section>
   <section class="panel" style="flex:1">
     <div class="panel-h"><h2>Remember</h2><span class="sub" style="margin-left:auto">Keep the reasoning, not just the result</span></div>
@@ -920,7 +912,7 @@ function viewFramework(){
         <div class="conn"><div class="lg" style="background:#dcfce7;color:#15803d">SL</div><div><div class="n">Scientific literature</div><div class="s">Journals, conference papers, project reports</div></div><span class="pill green">Connected</span></div>
       </div>
       <div class="card"><h3>Plants sharing decision memory</h3><div class="cs">Decisions from every plant inform the next selection anywhere.</div>
-        ${[['Plant Aalborg','Blades',17],['Plant Hull','Blades',9],['Plant Le Havre','Blades',6],['Global innovation management','Programme',6]].map(p=>`<div class="conn"><div class="lg" style="background:#f1f5f9;color:#334155">${ic('factory','sm')}</div><div><div class="n">${p[0]}</div><div class="s">${p[1]}</div></div><span class="pill grey">${p[2]} records</span></div>`).join('')}
+        ${[['Plant Aalborg','Blades',0],['Plant Hull','Blades',1],['Plant Le Havre','Blades',0],['Global innovation management','Programme',0]].map(p=>`<div class="conn"><div class="lg" style="background:#f1f5f9;color:#334155">${ic('factory','sm')}</div><div><div class="n">${p[0]}</div><div class="s">${p[1]}</div></div><span class="pill grey">${p[2]} record${p[2]===1?'':'s'}</span></div>`).join('')}
       </div>
     </div></div></section>`;
 }
@@ -981,7 +973,7 @@ function overlayHTML(){
   }
   return '';
 }
-const NOT_WHY = {robotic:'highest investment; held back as the next step', assisted:'gone quiet externally, and our own Hull trial (2022) was stopped', process:'others tried it and dropped it; rework on full-length blades'};
+const NOT_WHY = {robotic:'highest investment; held back as the next step', assisted:'gone quiet externally, and our own Hull trial (2022) was stopped when operators abandoned the balance arms', process:'others tried it and dropped it; rework on full-length blades'};
 function k2why(k){ return `${DIRS[k].name} scored ${score(k)} / 100, ${topReasons(k)}. ${DIRS[k].reasoning[0]}.`; }
 
 /* ==================== Render ==================== */
@@ -1022,7 +1014,7 @@ async function runCad(text){
   c.msgs.push({role:'user', kind:'cad', text: text || 'Finishing the marked area is manual. Where do we go next?'});
   const a = {role:'assistant', kind:'directions', steps:[
     {t:'Reading blade_trailing_edge_rev_c.step', r:'Marked area: trailing edge bond line, between stations A and B', state:'wait'},
-    {t:'Searching Teamcenter and SharePoint across 4 plants', r:'3 related records, including 1 past trial at Plant Hull', state:'wait'},
+    {t:'Searching Teamcenter and SharePoint across 4 plants', r:'1 past project: an assisted sanding trial at Plant Hull', state:'wait'},
     {t:'Searching patents and scientific literature', r:'61 relevant documents, grouped into 3 directions', state:'wait'},
     {t:'Finding who owns this process step', r:'Production, Quality and the IP team', state:'wait'},
   ]};
@@ -1036,8 +1028,8 @@ async function runCad(text){
 }
 const CANNED = [
   {k:['summar','document','upload'], a:'Your project holds 4 items. The shop-floor need (A-214) reports the trailing edge bond line is sanded by hand after demoulding, with rework on roughly one in five blades. The Q3 cycle times show finishing is the longest manual step after demoulding. The Teamcenter spec sets the edge profile tolerance, but does not say how earlier routes were chosen.', cites:[]},
-  {k:['before','tried','past','previous'], a:'Yes, in part. Plant Hull trialled assisted sanding on the trailing edge in 2022 and stopped after 10 weeks: ergonomics improved, but cycle time did not change. Global innovation management also looked at in-mould trailing edge forming in 2020 and did not pursue it.', cites:[['d-hu-22','Hull · Assisted sanding trial, 2022'],['d-gl-20','Global · In-mould forming, 2020']]},
-  {k:['cost','budget','invest','roi'], a:'Published cases put a robotic finishing cell at the highest upfront cost of the three, paid back mainly through less rework and steadier cycle times. Assisted tools are cheapest, but your own Hull trial showed little change in cycle time. I’d score cost as a criterion in Compare so it is weighed next to the evidence.', cites:[]},
+  {k:['before','tried','past','previous'], a:'Once. Plant Hull trialled assisted sanding on the trailing edge in 2022 and stopped after 10 weeks: the balance arms could not follow the edge where it twists, operators went back to sanding by hand, and rework stayed at 1 in 5 blades. Nothing else has been tried on this step.', cites:[['d-hu-22','Hull · Assisted sanding trial, 2022']]},
+  {k:['cost','budget','invest','roi'], a:'Published cases put a robotic finishing cell at the highest upfront cost of the three, paid back mainly through less rework and steadier cycle times. Assisted tools are cheapest, but your own Hull trial did not reduce rework. I’d score cost as a criterion in Compare so it is weighed next to the evidence.', cites:[]},
 ];
 async function sendPrompt(q){
   const el = $('#prompt'); const text = (q || (el && el.value) || '').trim(); if (!text || S.busy) return;
@@ -1056,9 +1048,9 @@ async function sendPrompt(q){
 
 /* ==================== Memory chat ==================== */
 const MEM_QS = [
-  {q:'Have we looked at automating this step before?', a:'Yes. Aalborg compared three options and piloted a robotic cell. A new process was ruled out because others had dropped it. Plant Hull had also trialled assisted sanding in 2022 and stopped, because cycle time did not change. Full records linked.', cites:[['d-aa-te','Aalborg · Trailing edge finishing'],['d-hu-22','Hull · Assisted sanding trial']]},
-  {q:'Why did Hull stop the assisted sanding trial?', a:'Ergonomics improved, but cycle time did not change. The process engineer who led it noted the bottleneck was the consistency of the bond line, not operator effort, so rework stayed the same. That reasoning fed into Aalborg’s later choice of a robotic cell.', cites:[['d-hu-22','Hull · Assisted sanding trial']]},
-  {q:'What have we decided about trailing edges across plants?', a:'Three decisions across plants: in-mould forming was not pursued in 2020 (global), assisted sanding was stopped at Hull in 2022, and Aalborg chose to pilot a robotic cell. Together they point the same way: take human variation out of the bond line finish.', cites:[['d-gl-20','Global · In-mould forming'],['d-hu-22','Hull · Assisted sanding'],['d-aa-te','Aalborg · Robotic cell']]},
+  {q:'Have we looked at automating this step before?', a:'Yes. Aalborg compared three options and piloted a robotic cell. A new process was ruled out because others had dropped it. The only earlier attempt was Plant Hull’s assisted sanding trial in 2022, stopped after 10 weeks because rework did not improve. Full records linked.', cites:[['d-aa-te','Aalborg · Trailing edge finishing'],['d-hu-22','Hull · Assisted sanding trial']]},
+  {q:'Why did Hull stop the assisted sanding trial?', a:'The balance arms could not follow the edge where it twists near max chord. By week three operators were unclipping them and sanding by hand, so rework stayed at 1 in 5 blades. Quality still depended on the operator, which fed into Aalborg’s later choice of a robotic cell.', cites:[['d-hu-22','Hull · Assisted sanding trial']]},
+  {q:'What have we decided about trailing edges across plants?', a:'Two decisions: Hull stopped assisted sanding in 2022 because quality still depended on the operator, and Aalborg chose to pilot a robotic cell. Both point the same way: take human variation out of the bond line finish.', cites:[['d-hu-22','Hull · Assisted sanding'],['d-aa-te','Aalborg · Robotic cell']]},
 ];
 async function memAsk(q){
   if (S.busy) return; S.busy = true;
