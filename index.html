@@ -687,20 +687,22 @@ function ctxPanel(){
     </div></section>`;
 }
 
+const stepHTML = s => `<div class="stp ${s.state==='wait'?'wait':''}"><span class="ic">${s.state==='done'?`<span class="okdot">${ic('check','xs')}</span>`:s.state==='run'?'<span class="spinner"></span>':ic('clock','xs')}</span><div>${s.t}${s.state==='done'?`<div class="res">${s.r}</div>`:''}</div></div>`;
 function renderMsg(m, i){
-  if (m.role==='user' && m.kind==='cad') return `<div class="msg user fade-in"><div class="bubble cad"><div class="h">blade_trailing_edge_rev_c.step <span class="pill blue" style="font-size:11.5px">CAD</span></div>${bladeSVG()}<p>${esc(m.text)}</p></div></div>`;
-  if (m.role==='user') return `<div class="msg user fade-in"><div class="bubble text">${esc(m.text)}</div></div>`;
+  const fx = m.seen ? '' : 'fade-in', xfx = m.extrasSeen ? '' : 'fade-in';
+  if (m.role==='user' && m.kind==='cad') return `<div class="msg user ${fx}"><div class="bubble cad"><div class="h">blade_trailing_edge_rev_c.step <span class="pill blue" style="font-size:11.5px">CAD</span></div>${bladeSVG()}<p>${esc(m.text)}</p></div></div>`;
+  if (m.role==='user') return `<div class="msg user ${fx}"><div class="bubble text">${esc(m.text)}</div></div>`;
   // assistant
   let body = '';
-  if (m.steps) body += `<div class="steps">${m.steps.map(s=>`<div class="stp ${s.state==='wait'?'wait':''}"><span class="ic">${s.state==='done'?`<span class="okdot">${ic('check','xs')}</span>`:s.state==='run'?'<span class="spinner"></span>':ic('clock','xs')}</span><div>${s.t}${s.state==='done'?`<div class="res">${s.r}</div>`:''}</div></div>`).join('')}</div>`;
+  if (m.steps) body += `<div class="steps" id="steps-${i}">${m.steps.map(stepHTML).join('')}</div>`;
   if (m.text!==undefined) body += `<div id="typed-${i}" class="${m.typing?'cursor':''}" style="${m.steps?'margin-top:12px':''}">${m.html||esc(m.text)}</div>`;
   if (m.kind==='directions' && !m.typing){
-    body += `<div class="dirs fade-in">${DIR_KEYS.map(k=>{const d=DIRS[k];return `<div class="dir"><div class="t">${d.name}</div><div class="d">${d.short}</div><div class="c">${d.counts.patent} patents · ${d.counts.paper} papers${d.counts.internal?` · ${d.counts.internal} of yours`:''}</div></div>`}).join('')}</div>
-      <div class="callout fade-in">${ic('history','sm')}<div><b>Found in your own records:</b> Plant Hull trialled assisted sanding on this step in 2022 and stopped it. <a data-act="openrec" data-id="d-hu-22">See the reasoning</a></div></div>
-      <div class="actions fade-in"><button class="pillbtn on" data-act="nav" data-v="explore">Explore directions</button><button class="pillbtn" data-act="nav" data-v="compare">Compare options</button></div>`;
+    body += `<div class="dirs ${xfx}">${DIR_KEYS.map(k=>{const d=DIRS[k];return `<div class="dir"><div class="t">${d.name}</div><div class="d">${d.short}</div><div class="c">${d.counts.patent} patents · ${d.counts.paper} papers${d.counts.internal?` · ${d.counts.internal} of yours`:''}</div></div>`}).join('')}</div>
+      <div class="callout ${xfx}">${ic('history','sm')}<div><b>Found in your own records:</b> Plant Hull trialled assisted sanding on this step in 2022 and stopped it. <a data-act="openrec" data-id="d-hu-22">See the reasoning</a></div></div>
+      <div class="actions ${xfx}"><button class="pillbtn on" data-act="nav" data-v="explore">Explore directions</button><button class="pillbtn" data-act="nav" data-v="compare">Compare options</button></div>`;
   }
-  if (m.cites && !m.typing) body += `<div style="margin-top:8px">${m.cites.map(c=>`<span class="cite" data-act="openrec" data-id="${c[0]}">${ic('link','xs')}${c[1]}</span>`).join('')}</div>`;
-  return `<div class="msg fade-in"><div class="bubble" style="max-width:100%;width:100%"><div class="who"><span class="spark-dot">${ic('sparkles','xs')}</span>Ankar assistant</div>${body}</div></div>`;
+  if (m.cites && !m.typing) body += `<div class="${xfx}" style="margin-top:8px">${m.cites.map(c=>`<span class="cite" data-act="openrec" data-id="${c[0]}">${ic('link','xs')}${c[1]}</span>`).join('')}</div>`;
+  return `<div class="msg ${fx}"><div class="bubble" style="max-width:100%;width:100%"><div class="who"><span class="spark-dot">${ic('sparkles','xs')}</span>Ankar assistant</div>${body}</div></div>`;
 }
 
 function viewCapture(){
@@ -714,7 +716,7 @@ function viewCapture(){
         </div></div>`
     : `<div class="chat-inner">${c.msgs.map(renderMsg).join('')}</div>`;
   const side = c.phase==='done' ? `
-    <section class="panel side slide-in">
+    <section class="panel side ${c.sideSeen?'':'slide-in'}">
       <div class="panel-h"><h2>Who to go to with this idea</h2></div>
       <div class="panel-b">
         ${REVIEWERS.map(r=>`<div class="rev"><div class="ab ${r.cls}">${r.ab}</div><div><div class="t">${r.t}</div><div class="d">${r.d}</div>${c.requested?`<span class="pill green">${ic('check','xs')}Requested</span>`:`<span class="pill ${r.badge[0]}">${r.badge[1]}</span>`}</div></div>`).join('')}
@@ -922,6 +924,8 @@ function render(){
   const html = v==='pipeline'?viewPipeline():v==='capture'?viewCapture():v==='explore'?viewExplore():v==='compare'?viewCompare():v==='remember'?viewRemember():viewFramework();
   $('#main').innerHTML = html;
   $('#overlay').innerHTML = overlayHTML();
+  [...S.capture.msgs, ...S.memChat].forEach(m => { m.seen = true; if (!m.typing && (m.kind==='directions' || m.cites)) m.extrasSeen = true; });
+  if (v==='capture' && S.capture.phase==='done') S.capture.sideSeen = true;
   const chat = $('#chat'); if (chat) chat.scrollTop = chat.scrollHeight;
   const mem = $('#mem'); if (mem && S.memChat.length) mem.scrollTop = mem.scrollHeight;
   const p = $('#prompt'); if (p) p.addEventListener('input', () => $('#sendbtn').classList.toggle('on', !!p.value.trim()));
@@ -934,7 +938,8 @@ function bindEnter(sel, fn){ const el = $(sel); if (el) el.addEventListener('key
 /* ==================== Capture flow ==================== */
 async function typeInto(msg, idx, full, speed=12){
   msg.typing = true; msg.text = '';
-  render();
+  const host = document.getElementById('steps-'+idx);
+  if (host) { host.insertAdjacentHTML('afterend', `<div id="typed-${idx}" class="cursor" style="margin-top:12px"></div>`); } else render();
   const words = full.split(' ');
   for (let i=0;i<words.length;i++){
     msg.text = words.slice(0,i+1).join(' ');
@@ -956,7 +961,9 @@ async function runCad(text){
   ]};
   c.msgs.push(a); render();
   await sleep(500);
-  for (const s of a.steps){ s.state='run'; render(); await sleep(900); s.state='done'; render(); await sleep(150); }
+  const idx = c.msgs.length-1;
+  const paint = () => { const el = document.getElementById('steps-'+idx); if (el) el.innerHTML = a.steps.map(stepHTML).join(''); else render(); const ch = $('#chat'); if (ch) ch.scrollTop = ch.scrollHeight; };
+  for (const s of a.steps){ s.state='run'; paint(); await sleep(900); s.state='done'; paint(); await sleep(150); }
   await typeInto(a, c.msgs.length-1, 'Three ways forward for the marked area: a robotic cell, assisted tools or a new process. I’ve also found who to go to, on the right.');
   c.phase = 'done'; S.reached = Math.max(S.reached,1); S.ctxCollapsed = true; S.busy = false; render();
 }
